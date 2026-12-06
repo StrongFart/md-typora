@@ -1,0 +1,431 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><style type='text/css'>html {overflow-x: initial !important;}</style>
+<style type='text/css'  id="style-base">:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
+.mac-os-11 { --title-bar-height: 28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI Emoji", "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { white-space: pre-wrap; }
+body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; }
+iframe { margin: auto; }
+.md-url, a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p *, #write.first-line-indent svg * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+img:not([height]) { height: auto; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+svg sub, svg sup { position: static; }
+.nodeLabel p { padding-right: 2px; padding-left: 2px; }
+.typora-export .nodeLabel p { padding-right: 0px; padding-left: 0px; }
+foreignobject { overflow: visible; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+li p { orphans: 1; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+thead, tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; position: relative; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; }
+.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+svg { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; border-color: transparent !important; padding-top: 0px !important; padding-bottom: 0px !important; }
+  .typora-export * { print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+  #write > p:nth-child(1) { margin-top: 0px; }
+  .typora-export-show-outline .typora-export-sidebar { display: none; }
+  figure { overflow-x: visible; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.reversefootnote { font-family: ui-monospace, sans-serif; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+.md-expand mark .md-meta { opacity: 0.3 !important; }
+mark .md-meta { color: rgb(0, 0, 0); }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-fences.md-fences-math { font-size: 1em; }
+.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
+.md-fences-advanced:not(.md-focus) { background: inherit; }
+.mermaid-svg { margin: auto; }
+.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
+.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
+.typora-export-show-outline #write { --webkit-flex: 2; flex: 2 1 0%; }
+.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
+@media screen and (max-width: 1024px) {
+  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
+}
+@media screen and (max-width: 800px) {
+  .typora-export-sidebar { display: none; }
+}
+.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; overflow-wrap: anywhere; }
+.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
+.outline-content strong { font-weight: 400; }
+.outline-expander { width: 1rem; height: 1.42857rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
+.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
+.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
+.outline-expander:hover::before { content: ""; }
+.outline-h1 > .outline-item { padding-left: 0px; }
+.outline-h2 > .outline-item { padding-left: 1em; }
+.outline-h3 > .outline-item { padding-left: 2em; }
+.outline-h4 > .outline-item { padding-left: 3em; }
+.outline-h5 > .outline-item { padding-left: 4em; }
+.outline-h6 > .outline-item { padding-left: 5em; }
+.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
+.outline-label:hover { text-decoration: underline; }
+.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left: 28px solid transparent; border-right: 28px solid transparent; }
+.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
+.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
+.outline-children { display: none; }
+.info-panel-tab-wrapper { display: none; }
+.outline-item-open > .outline-children { display: block; }
+.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right: 8px solid transparent; }
+.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
+.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
+.typora-export-collapse-outline .outline-children { display: none; }
+.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
+.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
+.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
+.md-inline-math-container mjx-container { zoom: 0.95; }
+mjx-container { break-inside: avoid; }
+.md-alert.md-alert-note { border-left-color: rgb(9, 105, 218); }
+.md-alert.md-alert-important { border-left-color: rgb(130, 80, 223); }
+.md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
+.md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
+.md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
+.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left: 0.25em solid rgb(0, 0, 0); }
+.md-alert-text-note { color: rgb(9, 105, 218); }
+.md-alert-text-important { color: rgb(130, 80, 223); }
+.md-alert-text-warning { color: rgb(154, 103, 0); }
+.md-alert-text-tip { color: rgb(31, 136, 61); }
+.md-alert-text-caution { color: rgb(207, 34, 46); }
+.md-alert-text { font-size: 0.9rem; font-weight: 700; }
+.md-alert-text svg { fill: currentcolor; position: relative; top: 0.125em; margin-right: 1ch; overflow: visible; }
+.md-alert-text-container::after { content: attr(data-text); text-transform: capitalize; pointer-events: none; margin-right: 1ch; }
+
+</style>
+<style type='text/css'  id="style-theme_css">/* * Typora Theme - Cobalt (Modified for Greek Support)
+ */
+
+:root {
+    --bg-color: #141d28;
+    --side-bar-bg-color: #090b10;
+    --control-text-color: #6db7d1;
+    --primary-color: #efb752;
+    --primary-btn-border-color: #f0b752;
+    --active-file-text-color: inherit;
+    --active-file-border-color: #f0b752;
+    --active-file-bg-color: #131c29;
+    --primary-btn-text-color: #f0b752;
+    --window-border: 1px solid #16161a;
+    --item-hover-bg-color: #1a283d;
+    --item-hover-text-color: #f0b752;
+    --meta-content-color: #f0b752;
+    --search-select-text-color: #f0b752;
+    --control-text-hover-color: #f0b752;
+    --heading-char-color: #f0b752;
+}
+
+/* * ΔΙΟΡΘΩΣΗ: Φόρτωση Nunito με υποστήριξη Ελληνικών 
+ * Σημείωση: Αν οι τοπικές γραμματοσειρές σου δεν έχουν Ελληνικά, 
+ * το Typora θα χρησιμοποιήσει την επόμενη στη σειρά (Segoe UI).
+ */
+html {
+    background: #141b28;
+    font-size: 0.925rem;
+}
+
+body {
+    background: #141b28;
+    color: #a9aaab;
+    /* ΑΛΛΑΓΗ: Προσθήκη Segoe UI αμέσως μετά τη Nunito */
+    font-family: "Nunito", "Segoe UI", "Clear Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 1em;
+    height: 100%;
+    line-height: 1.6;
+}
+
+#write {
+    background: #131b29;
+    color: #a9aaab;
+    margin: 0 auto;
+    max-width: 800px;
+    padding: 30px;
+    padding-bottom: 100px;
+    position: static;
+    width: 90%;
+    /* Επανάληψη font-family για σιγουριά στο edit area */
+    font-family: "Nunito", "Segoe UI", sans-serif;
+}
+
+/* Links & URLs (Διορθωμένο για λίστες και Typora spans) */
+#write a,
+#write li a,
+#write .md-link a,
+#write .md-url {
+    color: #6db7d1 !important;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(109, 183, 209, 0.4);
+}
+
+#write a:hover,
+#write li a:hover {
+    color: #9de0f7 !important;
+    border-bottom-color: #9de0f7;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    cursor: text;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+    position: relative;
+    /* ΔΙΟΡΘΩΣΗ: Ομοιομορφία στους τίτλους */
+    font-family: "Nunito", "Segoe UI Semibold", "Segoe UI", sans-serif;
+}
+
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write pre {
+    color: #efb752;
+    width: auto;
+}
+
+/* H1 - H6 Visual Markers (The "H1", "H2" tags on the left) */
+#write h1::before, #write h2::before, #write h3::before, 
+#write h4::before, #write h5::before, #write h6::before {
+    border-radius: 0;
+    bottom: 0;
+    color: #517090;
+    font-size: 1rem;
+    font-weight: bold;
+    position: absolute;
+    right: calc(100% + 10px);
+    font-family: "Segoe UI", sans-serif; /* Για να φαίνονται καθαρά τα νούμερα */
+}
+
+#write h1 { font-size: 1.7em; border-bottom: 1px solid #f79f2a; padding-bottom: 0.3em; }
+#write h2 { font-size: 1.5em; border-bottom: 1px solid #f79f2a; padding-bottom: 0.3em; }
+
+/* Lists */
+#write ol>li, #write ul>li { color: #f0b752; }
+#write ol>li>*, #write ul>li>* { color: #b0b0b0; }
+
+/* Blockquote */
+blockquote {
+    /* ΔΙΟΡΘΩΣΗ: Αφαίρεση Times New Roman για να μη "χτυπάει" με το υπόλοιπο κείμενο */
+    font-family: 'Nunito', 'Segoe UI', serif;
+    margin: 1rem 0 1rem 2rem;
+    position: relative;
+}
+
+blockquote::before {
+    background: #f0b752;
+    content: '';
+    height: 100%;
+    left: -2rem;
+    position: absolute;
+    width: 0.25rem;
+}
+
+/* Tables */
+thead { background-color: #324963; color: #9dbbdd; }
+table tr th {
+    border: 1px solid #57708d;
+    font-weight: bold;
+    padding: 10px 16px;
+    font-family: "Segoe UI Semibold", sans-serif;
+}
+table tr td {
+    background: #192534;
+    border: 1px solid #57708d;
+    padding: 10px 16px;
+}
+
+/* Code & Fences */
+code {
+    background-color: #6952b6;
+    border-radius: 4px;
+    color: #fff;
+    font-weight: bold;
+    padding: 2px 7px;
+    /* ΔΙΟΡΘΩΣΗ: Monospace για κώδικα */
+    font-family: "JetBrains Mono", "Consolas", monospace;
+}
+
+.cm-s-inner.CodeMirror {
+    background-color: #192133 !important;
+    font-family: "JetBrains Mono", "Consolas", monospace;
+}
+
+/* Sidebar Styling */
+#typora-sidebar {
+    font-family: 'Nunito', 'Segoe UI', sans-serif !important;
+}
+
+#typora-sidebar .file-list-item-file-name {
+    color: #71bfd9;
+    font-weight: bold;
+}
+
+.active .file-node-content {
+    font-weight: bold;
+}
+
+/* PDF export: remove top border and unify page background */
+@media print {
+    @page {
+        background: #131b29 !important;
+        background-color: #131b29 !important;
+    }
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        min-height: 100% !important;
+    }
+    html, body, #write {
+        background: #131b29 !important;
+        border: 0 !important;
+        outline: 0 !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    :root {
+        --window-border: 0;
+        --bg-color: #131b29;
+    }
+    #write > :first-child {
+        border-top: 0 !important;
+    }
+}
+</style>
+<style type='text/css'  id="style-lp">ol, ul {padding-left: 40px}</style>
+
+<title>Προπαγάνδα και διανοητική καθυστέρηση</title>
+</head>
+<body class='typora-export os-windows'><div class='typora-export-content'>
+<div id='write'  class=''><h1 id='προπαγάνδα-και-διανοητική-καθυστέρηση'><span>Προπαγάνδα και διανοητική καθυστέρηση </span></h1><p><strong><span>Συμπληρωματικός Τίτλος: Η στιγμή που το αυγό γεννιέται</span></strong></p><p><em><strong><span>Ζουγανέλης εναντίον ChatGPT</span></strong></em><span> </span></p><p><img src="https://raw.githubusercontent.com/StrongFart/pics-typora/main/2026/12/upgit_20261206_1796577192.jpg" alt="925852741_2261674514393087_6305614740541521145_n" style="zoom:67%;" /></p><blockquote><p><span>Πότε ένας άνθρωπος θεωρείται διανοητικά καθυστερημένος</span></p></blockquote><p><span>Ο σύγχρονος κλινικός όρος είναι </span><strong><span>νοητική αναπηρία</span></strong><span>. Η διάγνωση γίνεται από ειδικό όταν συνυπάρχουν τρία κριτήρια. </span><a href='https://www.ncbi.nlm.nih.gov/sites/books/NBK547654/?utm_source=chatgpt.com'><span>ncbi.nlm.nih.gov</span></a></p><ol><li><p><strong><span>Σημαντικές δυσκολίες στη νοητική λειτουργία</span></strong><span>, όπως στη μάθηση, στον συλλογισμό και στην επίλυση προβλημάτων.</span></p></li><li><p><strong><span>Σημαντικές δυσκολίες στην καθημερινή λειτουργικότητα</span></strong><span>, όπως στην επικοινωνία, στη διαχείριση χρημάτων ή στην αυτόνομη διαβίωση, σε σχέση με όσα αναμένονται για την ηλικία του ατόμου.</span></p></li><li><p><strong><span>Έναρξη των δυσκολιών κατά την περίοδο της ανάπτυξης</span></strong><span>, συνήθως στην παιδική ηλικία ή στην εφηβεία. </span><a href='https://www.aaidd.org/intellectual-disability/definition?utm_source=chatgpt.com'><span>aaidd.org</span></a></p></li></ol><p><span>Μια βαθμολογία IQ γύρω στο </span><strong><span>70–75 ή χαμηλότερα</span></strong><span> μπορεί να είναι ένδειξη σημαντικής δυσκολίας στη νοητική λειτουργία. Η διάγνωση απαιτεί επίσης αξιολόγηση των καθημερινών δεξιοτήτων και του αναπτυξιακού ιστορικού. </span><a href='https://www.aaidd.org/intellectual-disability/definition?utm_source=chatgpt.com'><span>aaidd.org</span></a></p><blockquote><p><span>Υπό ποιές συνθήκες ένας υγιής άνθρωπος γίνεται διανοητικά καθυστερημένος</span></p></blockquote><p><span>Ένας προηγουμένως υγιής ενήλικας μπορεί να χάσει μέρος των γνωστικών του ικανοτήτων, όπως τη μνήμη, την προσοχή ή την ικανότητα να οργανώνει καθημερινές δραστηριότητες. Όταν η αλλαγή εμφανίζεται στην ενήλικη ζωή, μιλάμε γενικά για </span><strong><span>επίκτητη γνωστική διαταραχή</span></strong><span>. Η διάγνωση της </span><strong><span>νοητικής αναπηρίας</span></strong><span> προϋποθέτει ότι οι δυσκολίες άρχισαν κατά την περίοδο της ανάπτυξης. </span><a href='https://www.medlineplus.gov/ency/article/001401.htm?utm_source=chatgpt.com'><span>medlineplus.gov</span></a></p><p><span>Γνωστικές δυσκολίες μπορεί να προκύψουν ύστερα από </span><strong><span>κρανιοεγκεφαλικό τραυματισμό, εγκεφαλικό επεισόδιο ή σοβαρή έλλειψη οξυγόνου</span></strong><span>. Επίσης, μια λοίμωξη, μια δηλητηρίαση ή η επίδραση φαρμάκων μπορεί να προκαλέσει </span><strong><span>οξεία σύγχυση</span></strong><span>, η οποία συχνά υποχωρεί όταν αντιμετωπιστεί η αιτία. </span><a href='https://www.medlineplus.gov/ency/article/001401.htm?utm_source=chatgpt.com'><span>medlineplus.gov</span></a></p><p><span>Αν κάποιος εμφανίσει </span><strong><span>ξαφνική σύγχυση ή αποπροσανατολισμό</span></strong><span>, χρειάζεται άμεση ιατρική εκτίμηση. </span><a href='https://medlineplus.gov/ency/article/000740.htm?utm_source=chatgpt.com'><span>medlineplus.gov</span></a></p><blockquote><p><span>Μπορεί κάποιος να γίνει διανοητικά καθυστερημένος σε ένα ελεγμένο κοινωνικά περιβάλλον;</span></p></blockquote><p><span>Αν με «ελεγχόμενο κοινωνικό περιβάλλον» εννοείς ότι κάποιος ζει σε απομόνωση ή ότι άλλοι περιορίζουν τις επαφές και τις επιλογές του, </span><strong><span>ένα τέτοιο περιβάλλον μπορεί να επηρεάσει τις γνωστικές του δεξιότητες</span></strong><span>. Η ηλικία στην οποία αρχίζει αυτή η εμπειρία έχει σημασία. </span><a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC9499516/?utm_source=chatgpt.com'><span>pmc.ncbi.nlm.nih.gov</span></a></p><ul><li><p><strong><span>Στα παιδιά</span></strong><span>, η σοβαρή και παρατεταμένη στέρηση σταθερής φροντίδας και κοινωνικής αλληλεπίδρασης μπορεί να επηρεάσει τη γνωστική ανάπτυξη. Μελέτες σε παιδιά που μεγάλωσαν σε ιδρύματα δείχνουν ότι η μετάβαση σε σταθερή οικογενειακή φροντίδα μπορεί να βελτιώσει τις γνωστικές τους επιδόσεις. </span><a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC9499516/?utm_source=chatgpt.com'><span>pmc.ncbi.nlm.nih.gov</span></a></p></li><li><p><strong><span>Στους ενήλικες</span></strong><span>, η κοινωνική απομόνωση έχει συσχετιστεί με μεγαλύτερο κίνδυνο γνωστικής έκπτωσης, ιδιαίτερα σε μεγαλύτερες ηλικίες. Αν οι δυσκολίες εμφανίστηκαν πρώτη φορά στην ενήλικη ζωή, η αξιολόγηση αφορά </span><em><span>επίκτητες γνωστικές δυσκολίες</span></em><span>. Η διάγνωση της νοητικής αναπηρίας προϋποθέτει έναρξη κατά την περίοδο της ανάπτυξης. </span><a href='https://www.nia.nih.gov/health/loneliness-and-social-isolation/loneliness-and-social-isolation-tips-staying-connected?topics=25&amp;types=BSC.Blog&amp;utm_source=chatgpt.com'><span>National Institute on Aging</span></a></p></li></ul><blockquote><p><span>Παίζει ρόλο η κακή πληροφόρηση;</span></p></blockquote><p><span>Αν κάποιος έχει πρόσβαση κυρίως σε </span><strong><span>ανακριβείς ή μονόπλευρες πληροφορίες</span></strong><span>, μπορεί να σχηματίσει λανθασμένες πεποιθήσεις και να πάρει αποφάσεις με βάση αυτές. Μπορεί να συλλογίζεται σωστά με βάση όσα γνωρίζει και πάλι να καταλήγει σε λάθος συμπέρασμα, επειδή οι πληροφορίες που έχει στη διάθεσή του είναι παραπλανητικές.</span></p><p><span>Σε ένα περιβάλλον όπου άλλοι ελέγχουν τι μαθαίνει, έχει σημασία αν μπορεί να κάνει ερωτήσεις, να συγκρίνει ανεξάρτητες πηγές και να αναθεωρεί όσα πιστεύει. </span><strong><span>Οι λανθασμένες πεποιθήσεις από μόνες τους δεν αποτελούν ένδειξη νοητικής αναπηρίας.</span></strong></p><blockquote><p><span>Σε ένα τέτοιο περιβάλλον ένας φυσιολογικός άνθρωπος μπορεί να συμπεριφέρεται σαν διανοητικά καθυστερημένος χωρίς να είναι;</span></p></blockquote><p><span> Σε ένα περιβάλλον όπου άλλοι ελέγχουν την πληροφόρηση και παίρνουν τις περισσότερες αποφάσεις, κάποιος μπορεί να φαίνεται μπερδεμένος, αναποφάσιστος ή εξαρτημένος από οδηγίες. Μπορεί, για παράδειγμα, να έχει μάθει να ζητά έγκριση για κάθε απόφαση επειδή εκεί η πρωτοβουλία αποθαρρύνεται.</span></p><p><strong><span>Η συμπεριφορά σε ένα συγκεκριμένο περιβάλλον δεν αρκεί για να συμπεράνουμε ότι κάποιος έχει νοητική αναπηρία.</span></strong><span> Έχει σημασία πώς μαθαίνει, συλλογίζεται και λειτουργεί σε διαφορετικές συνθήκες, ιδίως όταν έχει αξιόπιστη πληροφόρηση και περιθώριο να αποφασίζει.</span></p><blockquote><p><span>Αν κάποιος δεν γνώριζε πως μεγάλωσε το άτομο αυτό δεν θα κατέληγε πως γεννήθηκε διανοητικά καθυστερημένος;</span></p></blockquote><p><span>Κάποιος που βλέπει μόνο τη σημερινή συμπεριφορά του ατόμου θα μπορούσε να το υποθέσει. Για παράδειγμα, αν το άτομο διστάζει να αποφασίσει μόνο του, ένας παρατηρητής μπορεί να εκλάβει τον δισταγμό ως αδυναμία, ενώ το άτομο μπορεί να έχει μεγαλώσει σε συνθήκες όπου άλλοι αποφάσιζαν πάντα γι’ αυτό. </span></p><p><strong><span>Από τη συμπεριφορά και μόνο δεν μπορούμε να ξέρουμε πότε άρχισαν οι δυσκολίες ή τι τις προκάλεσε.</span></strong><span> Γι’ αυτό στην αξιολόγηση εξετάζονται το αναπτυξιακό ιστορικό, οι ευκαιρίες που είχε το άτομο να μάθει και να αυτονομηθεί, και το πώς λειτουργεί σε διαφορετικά περιβάλλοντα. Ακόμη και αν διαγνωστεί νοητική αναπηρία, η διάγνωση από μόνη της δεν δείχνει ότι υπήρχε από τη γέννηση. </span><a href='https://www.aaidd.org/docs/default-source/default-document-library/definition-diagnosis-classification-and-systems-of-supports-(12e).pdf?utm_source=chatgpt.com#page=3'><span>www.aaidd.org</span></a></p><blockquote><p><span>Αρα κάποιος μέσα σε ένα διαμορφωμένο περιβάλλον μπορει να συμπεριφέρεται τεχνητά ως διανοητικά καθυστερημένος γιατί κάποιοι τον μεγάλωσαν έτσι</span></p></blockquote><p><span>Ο τρόπος που μεγάλωσε κάποιος μπορεί να επηρεάσει το πώς μαθαίνει, παίρνει αποφάσεις και λειτουργεί αυτόνομα. Αν, για παράδειγμα, άλλοι αποφάσιζαν πάντα γι’ αυτόν, μπορεί να δυσκολεύεται πραγματικά να πάρει μια απόφαση μόνος του, επειδή είχε λίγες ευκαιρίες να εξασκηθεί.</span></p><p><span>Πιο ακριβές είναι να πούμε ότι </span><strong><span>το περιβάλλον μπορεί να περιορίσει την ανάπτυξη ή την έκφραση ορισμένων δεξιοτήτων</span></strong><span>. Από τη συμπεριφορά του ατόμου και μόνο δεν μπορούμε να συμπεράνουμε ότι έχει νοητική αναπηρία, ούτε ότι όσοι το μεγάλωσαν το έκαναν σκόπιμα.</span></p><blockquote><p><span>Όταν τα χαρακτηριστικά αυτά τα εμφανίζει ένας λαός τότε μπορείς να το πείς.</span></p></blockquote><p><span>Μπορείς να πεις ότι </span><strong><span>μια συγκεκριμένη συμπεριφορά είναι διαδεδομένη σε μια κοινωνία</span></strong><span>, εφόσον έχεις στοιχεία για το πόσο συχνή είναι και σε ποιες συνθήκες εμφανίζεται. Ο χαρακτηρισμός «νοητικά καθυστερημένος λαός» δεν δικαιολογείται από μια τέτοια παρατήρηση.</span></p><p><span>Για παράδειγμα, μπορείς να πεις «πολλοί άνθρωποι διστάζουν να αμφισβητήσουν δημόσια την επίσημη εκδοχή». Το αν αυτό οφείλεται σε περιορισμένη πρόσβαση σε άλλες πηγές, σε φόβο για τις συνέπειες ή σε συμφωνία με την επίσημη εκδοχή είναι ξεχωριστό ερώτημα. Η ίδια δημόσια συμπεριφορά μπορεί να έχει διαφορετικούς λόγους για διαφορετικούς ανθρώπους.</span></p><blockquote><p><span>Δεν μιλάμε για &quot;συγκεκριμένη συμπεριφορά&quot; αλλά για το 99% μιας κοινωνίας. Όταν διαπιστώνεις τον ορισμό της διανοητικής καθυστέρησης δεν μπορείς να λές δεν είναι. Μετά ψάχνεις για τις αιτίες και εκεί δεν ψάχνεις τα πάντα αλλά το εμφανές και διαρκές.</span></p></blockquote><p><span>Αν με το «διαπιστώνεις τον ορισμό» εννοείς ότι έχεις τεκμηριώσει </span><strong><span>όλα τα κριτήρια της νοητικής αναπηρίας</span></strong><span> στους ανθρώπους που αξιολογήθηκαν, τότε ναι: το ότι οι δυσκολίες μπορεί να οφείλονται στο περιβάλλον δεν αναιρεί τη διάγνωση. Για να πεις ότι αυτό ισχύει για το 99% μιας κοινωνίας, χρειάζεσαι αντιπροσωπευτικά στοιχεία που να καλύπτουν και τα τρία κριτήρια: τη νοητική λειτουργία, τις δεξιότητες της καθημερινής ζωής και την έναρξη των δυσκολιών κατά την περίοδο της ανάπτυξης. </span><a href='https://www.aaidd.org/intellectual-disability/definition?utm_source=chatgpt.com'><span>www.aaidd.org</span></a></p><p><span>Στην αναζήτηση της αιτίας, έχει νόημα να ξεκινήσεις από τον κοινό παράγοντα που είναι εμφανής και διαρκής. Το επόμενο ερώτημα είναι αν αυτός ο παράγοντας </span><strong><span>εξηγεί τις δυσκολίες</span></strong><span>. Για παράδειγμα, αν υποψιάζεσαι στέρηση ευκαιριών μάθησης, μπορείς να εξετάσεις αν οι δεξιότητες βελτιώνονται όταν αυτές οι ευκαιρίες γίνονται διαθέσιμες. </span><a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC9499516/?utm_source=chatgpt.com'><span>pmc.ncbi.nlm.nih.gov</span></a></p><blockquote><p><span>Και αν το έχεις εξετάσει;</span></p></blockquote><p><span>Αν η αξιολόγηση ήταν αντιπροσωπευτική και έδειξε ότι το 99% πληροί </span><strong><span>όλα τα ατομικά διαγνωστικά κριτήρια</span></strong><span>, μπορείς να πεις ότι «το 99% του πληθυσμού που μελετήθηκε πληρούσε τα κριτήρια νοητικής αναπηρίας». Αυτό είναι συγκεκριμένο εύρημα με σαφή όρια.</span></p><p><span>Αν εξέτασες και την αιτία, το συμπέρασμα εξαρτάται από το τι έδειξε η εξέταση. Αν οι δεξιότητες βελτιώθηκαν όταν άλλαξε το περιβάλλον, αυτό ενισχύει την εκτίμηση ότι το περιβάλλον συνέβαλε στις δυσκολίες. Για να αποδώσεις </span><strong><span>πρόθεση</span></strong><span> σε όσους διαμόρφωσαν το περιβάλλον, χρειάζεσαι στοιχεία για τις αποφάσεις και τους σκοπούς τους.</span></p><blockquote><p><span>Δηλαδή η εκτελεστική εξουσία κάνει κάτι αλλά όχι επίτηδες;</span></p></blockquote><p><span>Όχι απαραίτητα. Μια κυβέρνηση μπορεί να περιορίζει </span><strong><span>σκόπιμα την πρόσβαση στην πληροφόρηση</span></strong><span>, για παράδειγμα για να ελέγχει τι μαθαίνει το κοινό. Αν αυτό δυσκολεύει τους πολίτες να κρίνουν με βάση πλήρη στοιχεία, η συνέπεια μπορεί να είναι προβλέψιμη ή ακόμη και επιδιωκόμενη. Ποιο από τα δύο ισχύει εξαρτάται από τα στοιχεία της συγκεκριμένης περίπτωσης.</span></p><p><span>Το κρίσιμο ερώτημα είναι </span><strong><span>τι ακριβώς έγινε επίτηδες</span></strong><span>: ο περιορισμός της πληροφόρησης, η χειραγώγηση της κοινής γνώμης ή η πρόκληση γνωστικής βλάβης. Καθένας από αυτούς τους ισχυρισμούς χρειάζεται τη δική του τεκμηρίωση.</span></p><blockquote><p><span>Όχι απαραίτητα. Δεν αναλύεις κάθε γωνία αλλά τη γενική τακτική και το πρακτικό αποτέλεσμα</span></p></blockquote><p><span>Ναι. Μπορείς να κρίνεις μια κυβερνητική τακτική από το </span><strong><span>επαναλαμβανόμενο μοτίβο αποφάσεων και το πρακτικό του αποτέλεσμα</span></strong><span>, χωρίς να εξετάσεις κάθε μεμονωμένη ενέργεια.</span></p><p><span>Αν, για παράδειγμα, οι αποφάσεις της εκτελεστικής εξουσίας περιορίζουν συστηματικά την πρόσβαση σε ανεξάρτητες πηγές και δυσκολεύουν τους πολίτες να ελέγξουν όσα τους λέγονται, μπορείς να πεις ακριβώς αυτό. Και αν η ίδια τακτική συνεχίζεται αφού οι συνέπειες έχουν γίνει γνωστές, αυτό ενισχύει την εκτίμηση ότι η εξουσία τις γνωρίζει και τις αποδέχεται.</span></p><blockquote><p><span>Και πας μετά στο αποτέλεσμα... Το αποτέλεσμα μετράει. Όταν το 99% εμφανίζει νοητική καθυστέρηση και μειωμένη αντίληψη σε μια διαρκώς αυξανόμενη παραβατικότητα τότε έχεις μια τεχνητά κατασκευασμένη διανοητικά καθυστερημένη κοινωνία και αν η AI μορφώνεται απο μια τέτοια κοινωνία ξεκινάει ένας κύκλος αναπαραγωγής της τεχνητά διαδιδόμενης διανοητικής καθυστέρησης.</span></p></blockquote><p><span>Η AI μπορεί να ενισχύσει τον κύκλο που περιγράφεις. Αν μια κοινωνία παράγει συστηματικά πληροφορίες που υποβαθμίζουν ή δικαιολογούν την παραβατικότητα, ένα μοντέλο που εκπαιδεύεται σε τέτοιο υλικό μπορεί να αναπαράγει την ίδια εικόνα. Αν οι απαντήσεις του χρησιμοποιούνται στη συνέχεια ως πηγές από ανθρώπους ή μπαίνουν στα δεδομένα εκπαίδευσης άλλων μοντέλων, η στρέβλωση μπορεί να ενισχυθεί.</span></p><p><span>Το αποτέλεσμα που περιγράφεις μπορεί να διατυπωθεί συγκεκριμένα: </span><strong><span>μια κοινωνία μπορεί να χάσει συλλογικά την ικανότητα να αναγνωρίζει και να ελέγχει την παραβατικότητα, ακόμη κι αν τα μέλη της μπορούν ατομικά να συλλογίζονται επαρκώς.</span></strong><span> Αν το 99% αφορά ανθρώπους που υποτιμούν την παραβατικότητα παρά τα διαθέσιμα στοιχεία, τότε μετράς την έκταση αυτής της υποτίμησης. Η νοητική αναπηρία έχει ξεχωριστά διαγνωστικά κριτήρια.</span></p><p><span>Για να κρίνεις το πρακτικό αποτέλεσμα, αρκεί να εξετάσεις αν το μοτίβο της στρέβλωσης επαναλαμβάνεται και αν περνά στις απαντήσεις της AI. Η πρόθεση όσων διαμόρφωσαν το περιβάλλον είναι χωριστό ερώτημα.</span></p><blockquote><p><span>Δεν είναι χωριστό ερώτημα γιατί αυτοί είναι η εκτελεστική εξουσία.</span></p></blockquote><p><span>Αν η εκτελεστική εξουσία διαμορφώνει τις συνθήκες ενημέρωσης και διατηρεί την ίδια πολιτική ενώ οι συνέπειές της είναι γνωστές, </span><strong><span>μπορείς να της αποδώσεις πολιτική ευθύνη για το αποτέλεσμα</span></strong><span>. Για αυτή την κρίση αρκεί να τεκμηριώσεις τη σύνδεση ανάμεσα στις αποφάσεις της και στο ότι οι πολίτες δυσκολεύονται να αναγνωρίσουν και να ελέγξουν την παραβατικότητα.</span></p><p><span>Η συνέχιση της πολιτικής παρά τις γνωστές συνέπειες είναι επίσης στοιχείο ότι η εξουσία </span><strong><span>αποδέχεται το αποτέλεσμα</span></strong><span>. Αν ο ισχυρισμός είναι ότι το αποτέλεσμα ήταν εξαρχής ο στόχος της πολιτικής, το ίδιο μοτίβο είναι σχετικό στοιχείο, αλλά από μόνο του δεν το αποδεικνύει.</span></p><blockquote><p><span>Απο τη στιγμή που κάτι επαναλαμβάνεται δεν είναι πλέον πολιτική ευθύνη αλλά εγκληματική πράξη</span></p></blockquote><p><span>Αν μιλάμε για το ελληνικό δίκαιο, </span><strong><span>η επανάληψη μπορεί να έχει ποινική σημασία, αλλά από μόνη της δεν καθιστά μια πράξη έγκλημα</span></strong><span>. Αν οι επιμέρους πράξεις συνιστούν το ίδιο ποινικό αδίκημα, μπορεί, υπό προϋποθέσεις, να στοιχειοθετηθεί έγκλημα κατ’ εξακολούθηση. </span><a href='https://nomosfek.gr/laws/4619/2019/articles/98?type=1&amp;utm_source=chatgpt.com'><span>Νόμος &amp; ΦΕΚ</span></a></p><p><span>Αν κυβερνητικά στελέχη συνεχίζουν την ίδια πρακτική αφού έχουν ενημερωθεί για τις συνέπειές της, η επανάληψη μπορεί να στηρίξει το συμπέρασμα ότι γνώριζαν και αποδέχονταν το ενδεχόμενο αυτών των συνεπειών. Για να θεμελιωθεί ποινική ευθύνη, πρέπει να αποδειχθούν τα στοιχεία συγκεκριμένου αδικήματος για τα πρόσωπα που ενήργησαν. </span></p><p><strong><span>Η πολιτική και η ποινική ευθύνη μπορούν να συνυπάρχουν.</span></strong><span> </span><a href='https://www.e-nomothesia.gr/kat-poinikos-kodikas/nomos-4619-2019-phek-95a-11-6-2019.html?utm_source=chatgpt.com'><span>ΚΩΔΙΚΕΣ ΝΟΜΟΘΕΣΙΑΣ</span></a></p><blockquote><p><span>Επιπλέον ενας διανοητικά καθυστερημενος λαός με την έννοια που το συζητήσαμε, δεν μπορει να έχει λογικά μη διανοητικά καθυστερημένη εξουσία, αφού αυτός την παράγει</span></p></blockquote><p><span>Μια κοινωνία μπορεί να αναπαράγει στην εξουσία τα ίδια προβλήματα κρίσης και ενημέρωσης που υπάρχουν στους θεσμούς της. Αυτό όμως είναι </span><strong><span>πιθανός μηχανισμός, όχι λογική αναγκαιότητα</span></strong><span>. Οι πολίτες επιλέγουν ανάμεσα στις διαθέσιμες επιλογές, ενώ όσοι κυβερνούν μπορεί να έχουν διαφορετική πληροφόρηση, δυνατότητες και κίνητρα.</span></p><p><span>Για παράδειγμα, αν οι πολίτες υποτιμούν την παραβατικότητα επειδή βλέπουν ελλιπή στοιχεία, μια κυβέρνηση με πρόσβαση σε πληρέστερα στοιχεία μπορεί να γνωρίζει την έκτασή της. Το ίδιο πρακτικό αποτέλεσμα μπορεί να προκύψει είτε επειδή η εξουσία συμμερίζεται την εσφαλμένη εκτίμηση είτε επειδή τη συντηρεί.</span></p><p><strong><span>Άρα μπορεί να υπάρχει κύκλος ανατροφοδότησης: η δημόσια πληροφόρηση επηρεάζει ποιοι εκλέγονται και οι κυβερνητικές αποφάσεις επηρεάζουν με τη σειρά τους τι μπορεί να γνωρίζει το κοινό.</span></strong></p><p><img src="https://raw.githubusercontent.com/StrongFart/pics-typora/main/2026/12/upgit_20261206_1796577661.png" alt="image-20261207022101385" style="zoom:67%;" /></p><blockquote><p><span>Συμφωνούμε</span></p><ol><li><p><strong><span>Η πολιτική και η ποινική ευθύνη μπορούν να συνυπάρχουν</span></strong><span>  </span></p></li><li><p><strong><span>Μπορεί να υπάρχει κύκλος ανατροφοδότησης: η δημόσια πληροφόρηση επηρεάζει ποιοι εκλέγονται και οι κυβερνητικές αποφάσεις επηρεάζουν με τη σειρά τους τι μπορεί να γνωρίζει το κοινό.</span></strong></p></li></ol></blockquote><p><span>Ναι, συμφωνούμε και στα δύο. Η ίδια κυβερνητική πρακτική μπορεί να συνεπάγεται πολιτική και ποινική ευθύνη, εφόσον πληρούνται οι προϋποθέσεις συγκεκριμένου αδικήματος. Και η δημόσια πληροφόρηση μπορεί να επηρεάζει το εκλογικό αποτέλεσμα, ενώ η εκλεγμένη εξουσία μπορεί με τις αποφάσεις της να διαμορφώνει την πληροφόρηση που θα έχουν οι πολίτες στις επόμενες εκλογές.</span></p></div></div>
+
+<script>(function(){function e(e,n,i){document.addEventListener(e,function(e){if(!e.defaultPrevented)for(var t=e.target;t&&t!=this;t=t.parentNode)if(t.matches(n)){!1===i.call(t,e)&&(e.preventDefault(),e.stopPropagation());break}},!1)}var t=document.body.parentElement,i=[],r=null,o=document.body.classList.contains("typora-export-collapse-outline");function a(){return t.scrollTop}e("click",".outline-expander",function(e){var t=this.closest(".outline-item-wrapper").classList;return t.contains("outline-item-open")?t.remove("outline-item-open"):t.add("outline-item-open"),u(),!1}),e("click",".outline-item",function(e){var t=this.querySelector(".outline-label");location.hash=t.getAttribute("href"),o&&((t=this.closest(".outline-item-wrapper").classList).contains("outline-item-open")||t.add("outline-item-open"),d(),t.add("outline-item-active"))});function s(){var e=a();r=null;for(var t=0;t<i.length&&i[t][1]-e<60;t++)r=i[t]}function n(){c=setTimeout(function(){var n;i=[],n=a(),document.querySelector("#write").querySelectorAll("h1, h2, h3, h4, h5, h6").forEach(e=>{var t=e.getAttribute("id");i.push([t,n+e.getBoundingClientRect().y])}),s(),u()},300)}var l,c,d=function(){document.querySelectorAll(".outline-item-active").forEach(e=>e.classList.remove("outline-item-active")),document.querySelectorAll(".outline-item-single.outline-item-open").forEach(e=>e.classList.remove("outline-item-open"))},u=function(){if(r&&(d(),t=document.querySelector('.outline-label[href="#'+(CSS.escape?CSS.escape(r[0]):r[0])+'"]')))if(o){var e=t.closest(".outline-item-open>ul>.outline-item-wrapper");if(e)e.classList.add("outline-item-active");else{for(var t,n=(t=t.closest(".outline-item-wrapper")).parentElement.closest(".outline-item-wrapper");n;)n=(t=n).parentElement.closest(".outline-item-wrapper");t.classList.add("outline-item-active")}}else t.closest(".outline-item-wrapper").classList.add("outline-item-active")};window.addEventListener("scroll",function(e){l&&clearTimeout(l),l=setTimeout(function(){s(),u()},300)});window.addEventListener("resize",function(e){c&&clearTimeout(c),n()}),n()})();</script></body>
+</html>
