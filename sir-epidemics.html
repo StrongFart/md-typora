@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIR Model</title>
+  <style>
+    :root { font-family: Arial, Helvetica, sans-serif; color: #111; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: #fff; }
+    .app { width: min(100%, 610px); margin: 12px auto 10px; padding: 0 14px; }
+    .title { margin: 0 0 6px 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.1; font-weight: 700; }
+    .visuals { display: flex; align-items: flex-start; gap: 16px; justify-content: center; }
+    .theory-link { display: block; margin: 6px 0 0 22px; font-size: 14px; text-decoration: underline; }
+    canvas { display: block; }
+    #graph { width: 300px; height: 180px; border: 1px solid #111; background: #fff; }
+    #population { width: 240px; height: 180px; background: #0057ff; }
+    .panel { margin-top: 10px; border: 1px solid #cfcfcf; border-radius: 8px; overflow: hidden; }
+    .panel-title { height: 38px; padding: 8px 18px; background: #f3f3f3; font-size: 18px; }
+    .controls { padding: 8px 16px 11px; }
+    .row { display: grid; grid-template-columns: 176px 42px minmax(100px, 1fr) 42px 42px; gap: 5px; align-items: center; min-height: 30px; font-size: 16px; }
+    .row label { white-space: nowrap; }
+    .min, .max { text-align: right; }
+    .actual { text-align: center; }
+    input[type=range] { width: 100%; margin: 0; accent-color: #555; appearance: none; height: 5px; border-radius: 5px; background: #ccc; }
+    input[type=range]::-webkit-slider-thumb { appearance: none; width: 10px; height: 10px; border-radius: 50%; background: var(--thumb, #111); cursor: pointer; }
+    input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--thumb, #111); cursor: pointer; }
+    #popsize { --thumb: #111; } #infectionprobability { --thumb: #f00; }
+    #recoverytimeinmillis { --thumb: #14db35; } #speed { --thumb: #ff8c00; }
+    #vaccination { --thumb: #8888ff; } #effectiveness { --thumb: #b2b2ff; }
+    .actions { display: flex; gap: 13px; margin-top: 5px; }
+    button { border: 0; border-radius: 4px; padding: 7px 11px; background: #ccc; color: #333; font-size: 13px; cursor: pointer; text-transform: uppercase; }
+    button:hover { background: #aaa; }
+    @media (max-width: 600px) {
+      .app { padding: 10px; }
+      .visuals { gap: 10px; }
+      #graph { width: 56%; height: auto; aspect-ratio: 300 / 180; }
+      #population { width: 44%; height: auto; aspect-ratio: 240 / 180; }
+      .row { grid-template-columns: 1.7fr .45fr minmax(70px, 1fr) .45fr .5fr; font-size: 13px; gap: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1 class="title">SIR Model</h1>
+    <section class="visuals" aria-label="SIR visualizations">
+      <canvas id="graph" width="300" height="180"></canvas>
+      <canvas id="population" width="240" height="180"></canvas>
+    </section>
+    <a class="theory-link" href="https://simple.wikipedia.org/wiki/SIR_model" target="_blank" rel="noopener noreferrer">Theory</a>
+    <section class="panel">
+      <div class="panel-title">Parameters</div>
+      <form class="controls" id="controls">
+        <div class="row"><label for="popsize">Population Size</label><span class="min">10</span><input id="popsize" type="range" min="10" max="1000" step="10" value="300"><span class="max">1000</span><span class="actual" data-value="popsize">300</span></div>
+        <div class="row"><label for="infectionprobability">Infection Probability</label><span class="min">0.01</span><input id="infectionprobability" type="range" min="0.01" max="1" step="0.01" value="1"><span class="max">1</span><span class="actual" data-value="infectionprobability">1</span></div>
+        <div class="row"><label for="recoverytimeinmillis">Recovery Time</label><span class="min">1000</span><input id="recoverytimeinmillis" type="range" min="1000" max="5000" step="100" value="2000"><span class="max">5000</span><span class="actual" data-value="recoverytimeinmillis">2000</span></div>
+        <div class="row"><label for="speed">Speed</label><span class="min">1</span><input id="speed" type="range" min="1" max="5" step="0.1" value="2"><span class="max">5</span><span class="actual" data-value="speed">2</span></div>
+        <div class="row"><label for="vaccination">Vaccination Rate</label><span class="min">0</span><input id="vaccination" type="range" min="0" max="1" step="0.05" value="0.3"><span class="max">1</span><span class="actual" data-value="vaccination">0.3</span></div>
+        <div class="row"><label for="effectiveness">Vaccine Effectiveness</label><span class="min">0</span><input id="effectiveness" type="range" min="0" max="1" step="0.05" value="0.05"><span class="max">1</span><span class="actual" data-value="effectiveness">0.05</span></div>
+        <div class="actions"><button type="button" id="restartbtn">Restart</button><button type="button" id="resetbtn">Reset</button></div>
+      </form>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const graph = document.getElementById('graph'), g = graph.getContext('2d');
+      const population = document.getElementById('population'), p = population.getContext('2d');
+      const ids = ['popsize','infectionprobability','recoverytimeinmillis','speed','vaccination','effectiveness'];
+      const defaults = { popsize: 300, infectionprobability: 1, recoverytimeinmillis: 2000, speed: 2, vaccination: .3, effectiveness: .05 };
+      let people = [], history = [], running = true, last = 0, graphX = 0, graphTime = 0, animationId = 0, runToken = 0;
+      const plot = { left: 32, right: 296, top: 8, bottom: 155 };
+      const colors = { S: '#ff8c00', I: '#ff0000', R: '#00ee22' };
+      const value = id => Number(document.getElementById(id).value);
+      function updateValues() { ids.forEach(id => document.querySelector(`[data-value="${id}"]`).textContent = document.getElementById(id).value); }
+      function resetGraph() {
+        g.clearRect(0,0,graph.width,graph.height); g.strokeStyle='#111'; g.lineWidth=1;
+        g.strokeRect(.5,.5,graph.width-1,graph.height-1);
+        g.beginPath(); g.moveTo(plot.left,plot.top); g.lineTo(plot.left,plot.bottom); g.lineTo(plot.right,plot.bottom); g.stroke();
+        g.fillStyle='#111'; g.font='10px Arial'; g.textAlign='right'; g.textBaseline='middle';
+        [0,.25,.5,.75,1].forEach(t => { const y=plot.bottom-(plot.bottom-plot.top)*t; g.fillText(String(Math.round(value('popsize')*t)),plot.left-4,y); g.strokeStyle='#e8e8e8'; g.beginPath(); g.moveTo(plot.left+1,y); g.lineTo(plot.right,y); g.stroke(); });
+        g.textAlign='center'; g.textBaseline='top';
+        [0,5,10,15,20].forEach((t,i) => { const x=plot.left+(plot.right-plot.left)*i/4-(i===4?7:0); g.fillStyle='#111'; g.fillText(String(t),x,plot.bottom+4); g.strokeStyle='#111'; g.beginPath(); g.moveTo(x,plot.bottom); g.lineTo(x,plot.bottom+3); g.stroke(); });
+        g.textAlign='left'; g.fillText('time',plot.right-35,plot.bottom+4);
+        history=[]; graphX=plot.left; graphTime=0;
+      }
+      function start() {
+        cancelAnimationFrame(animationId);
+        const thisRun = ++runToken;
+        const n = Math.min(1000, value('popsize')), vaccinated = value('vaccination');
+        // Vaccinated people are still susceptible in the chart; the vaccine
+        // lowers their chance of infection instead of counting them as recovered.
+        // Every restart gets a fresh independent random position for every dot.
+        const vaccinatedCount = Math.round(n * vaccinated);
+        people = Array.from({length:n}, (_, i) => ({
+          x:3 + Math.random() * (population.width - 6), y:3 + Math.random() * (population.height - 6),
+          vx:(Math.random()-.5)*value('speed'), vy:(Math.random()-.5)*value('speed'),
+          s:'S', protected:i < vaccinatedCount, born:0
+        }));
+        // Seed a small, population-dependent infection cluster. Positions
+        // remain random, while a single isolated dot cannot make the whole
+        // outbreak disappear before the curves become meaningful.
+        const initialInfected = Math.max(1, Math.round(n * .01));
+        const indexes = Array.from({length:n}, (_, i) => i);
+        for (let i=indexes.length-1; i>0; i--) { const j=Math.floor(Math.random()*(i+1)); [indexes[i],indexes[j]]=[indexes[j],indexes[i]]; }
+        for (let i=0; i<initialInfected; i++) { people[indexes[i]].s='I'; people[indexes[i]].born=performance.now(); }
+        history=[]; graphX=0; graphTime=0; resetGraph(); running=true; last=performance.now(); animationId=requestAnimationFrame(now => loop(now, thisRun));
+      }
+      function counts() { return people.reduce((a,x)=>(a[x.s]++,a),{S:0,I:0,R:0}); }
+      function drawGraph(seconds, counts) {
+        if (graphX >= plot.right) return;
+        // The plotted values come directly from the particles on screen.
+        const n = Math.max(1, people.length), values = { S:counts.S, I:counts.I, R:counts.R };
+        const y = key => plot.bottom - (values[key] / n) * (plot.bottom-plot.top);
+        const x = plot.left + (seconds/20) * (plot.right-plot.left);
+        const prev = history[history.length-1];
+        if (prev) Object.keys(colors).forEach(k => { g.strokeStyle=colors[k]; g.lineWidth=3; g.beginPath(); g.moveTo(prev.x,prev[k]); g.lineTo(x,y(k)); g.stroke(); });
+        history.push({x, S:y('S'),I:y('I'),R:y('R')}); graphX = x;
+      }
+      function loop(now, thisRun) {
+        if (!running || thisRun !== runToken) return;
+        const dt = Math.min(32, now-last); last=now;
+        p.fillStyle='#0057ff'; p.fillRect(0,0,population.width,population.height);
+        const recovery = value('recoverytimeinmillis');
+        people.forEach(a => { a.x += a.vx*dt/16; a.y += a.vy*dt/16; if(a.x<3||a.x>population.width-3)a.vx*=-1; if(a.y<3||a.y>population.height-3)a.vy*=-1; if(a.s==='I'&&now-a.born>recovery){a.s='R';} });
+        for(let i=0;i<people.length;i++) for(let j=i+1;j<people.length;j++) {
+          const a=people[i], b=people[j], dx=a.x-b.x, dy=a.y-b.y, distanceSquared=dx*dx+dy*dy;
+          if(distanceSquared<36) {
+            const target=a.s==='I'&&b.s==='S'?b:b.s==='I'&&a.s==='S'?a:null;
+            if(target&&Math.random()<value('infectionprobability')*(target.protected?1-value('effectiveness'):1)){target.s='I';target.born=now;}
+          }
+        }
+        people.forEach(a=>{p.fillStyle=a.s==='S'?colors.S:a.s==='I'?colors.I:colors.R;p.beginPath();p.arc(a.x,a.y,2.4,0,Math.PI*2);p.fill();});
+        graphTime = Math.min(20, graphTime + dt/1000);
+        drawGraph(graphTime, counts());
+        animationId=requestAnimationFrame(nextNow => loop(nextNow, thisRun));
+      }
+      ids.forEach(id => {
+        const control = document.getElementById(id);
+        control.addEventListener('input', updateValues);
+        control.addEventListener('change', start);
+      });
+      document.getElementById('restartbtn').addEventListener('click', start);
+      document.getElementById('resetbtn').addEventListener('click', () => { ids.forEach(id => document.getElementById(id).value=defaults[id]); updateValues(); start(); });
+      document.getElementById('controls').addEventListener('submit', e=>e.preventDefault());
+      updateValues(); start();
+    })();
+  </script>
+</body>
+</html>
