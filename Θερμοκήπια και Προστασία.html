@@ -1,0 +1,1139 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><style type='text/css'>html {overflow-x: initial !important;}</style>
+<style type='text/css'  id="style-base">:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
+.mac-os-11 { --title-bar-height: 28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI Emoji", "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { white-space: pre-wrap; }
+body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; }
+iframe { margin: auto; }
+.md-url, a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p *, #write.first-line-indent svg * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+img:not([height]) { height: auto; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+svg sub, svg sup { position: static; }
+.nodeLabel p { padding-right: 2px; padding-left: 2px; }
+.typora-export .nodeLabel p { padding-right: 0px; padding-left: 0px; }
+foreignobject { overflow: visible; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+li p { orphans: 1; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+thead, tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; position: relative; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; }
+.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+svg { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; border-color: transparent !important; padding-top: 0px !important; padding-bottom: 0px !important; }
+  .typora-export * { print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+  #write > p:nth-child(1) { margin-top: 0px; }
+  .typora-export-show-outline .typora-export-sidebar { display: none; }
+  figure { overflow-x: visible; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.reversefootnote { font-family: ui-monospace, sans-serif; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+.md-expand mark .md-meta { opacity: 0.3 !important; }
+mark .md-meta { color: rgb(0, 0, 0); }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-fences.md-fences-math { font-size: 1em; }
+.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
+.md-fences-advanced:not(.md-focus) { background: inherit; }
+.mermaid-svg { margin: auto; }
+.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
+.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
+.typora-export-show-outline #write { --webkit-flex: 2; flex: 2 1 0%; }
+.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
+@media screen and (max-width: 1024px) {
+  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
+}
+@media screen and (max-width: 800px) {
+  .typora-export-sidebar { display: none; }
+}
+.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; overflow-wrap: anywhere; }
+.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
+.outline-content strong { font-weight: 400; }
+.outline-expander { width: 1rem; height: 1.42857rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
+.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
+.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
+.outline-expander:hover::before { content: ""; }
+.outline-h1 > .outline-item { padding-left: 0px; }
+.outline-h2 > .outline-item { padding-left: 1em; }
+.outline-h3 > .outline-item { padding-left: 2em; }
+.outline-h4 > .outline-item { padding-left: 3em; }
+.outline-h5 > .outline-item { padding-left: 4em; }
+.outline-h6 > .outline-item { padding-left: 5em; }
+.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
+.outline-label:hover { text-decoration: underline; }
+.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left: 28px solid transparent; border-right: 28px solid transparent; }
+.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
+.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
+.outline-children { display: none; }
+.info-panel-tab-wrapper { display: none; }
+.outline-item-open > .outline-children { display: block; }
+.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right: 8px solid transparent; }
+.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
+.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
+.typora-export-collapse-outline .outline-children { display: none; }
+.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
+.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
+.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
+.md-inline-math-container mjx-container { zoom: 0.95; }
+mjx-container { break-inside: avoid; }
+.md-alert.md-alert-note { border-left-color: rgb(9, 105, 218); }
+.md-alert.md-alert-important { border-left-color: rgb(130, 80, 223); }
+.md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
+.md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
+.md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
+.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left: 0.25em solid rgb(0, 0, 0); }
+.md-alert-text-note { color: rgb(9, 105, 218); }
+.md-alert-text-important { color: rgb(130, 80, 223); }
+.md-alert-text-warning { color: rgb(154, 103, 0); }
+.md-alert-text-tip { color: rgb(31, 136, 61); }
+.md-alert-text-caution { color: rgb(207, 34, 46); }
+.md-alert-text { font-size: 0.9rem; font-weight: 700; }
+.md-alert-text svg { fill: currentcolor; position: relative; top: 0.125em; margin-right: 1ch; overflow: visible; }
+.md-alert-text-container::after { content: attr(data-text); text-transform: capitalize; pointer-events: none; margin-right: 1ch; }
+
+</style>
+<link rel='stylesheet' href='https://fonts.bunny.net/css?family=b612:400,400i,700,700i|b612-mono:400,400i,700,700i|lato:400,700,900&amp;display=swap' type='text/css' />
+<style type='text/css'  id="style-theme_css">/*
+ * Legible for Typora
+ * A high-contrast theme set in B612, the Airbus cockpit typeface.
+ * https://github.com/baw-dev/legible-typora-theme
+ * Copyright (c) 2026 baw. MIT License. B612 and Lato: SIL Open Font License 1.1.
+ */
+
+/* Typora drops bundled fonts from HTML exports; exported pages load these instead. */
+@include-when-export url(https://fonts.bunny.net/css?family=b612:400,400i,700,700i|b612-mono:400,400i,700,700i|lato:400,700,900&display=swap);
+
+/* B612 Mono has no box-drawing, block or shade characters (─ █ ▒). These faces borrow them from
+   a system monospace font, scaled to B612 Mono's 0.65em advance so columns stay aligned. */
+:root,
+:where(#write) {
+    color-scheme: light;
+
+    --bg: #ffffff;
+    --surface: #f6f7f8;
+    --surface-strong: #eceff2;
+    --panel: #ffffff;
+    --text: #17191c;
+    --text-muted: #48515b;
+    --text-faint: #4a545f;
+    --border: #848990;
+    --border-strong: #747e89;
+    --accent: #0052a2;
+    --accent-hover: #003f7d;
+    --accent-soft: #dcecff;
+    --on-accent: #ffffff;
+    --selection: var(--accent);
+    --focus: #006ed3;
+    --quote: #f2f6fa;
+    --mark: #ffdf6b;
+    --mark-edge: #9a6a00;
+    --danger: #a2192b;
+    --success: #0d5f2f;
+    --warning: #734a00;
+    --important: #673a8e;
+    --code-keyword: #6c2a91;
+    --code-string: #235f1d;
+    --code-number: #893d00;
+    --code-type: #005b6f;
+    --shadow: 0 12px 32px rgba(18, 24, 31, 0.16);
+}
+
+:root {
+    --font-body: "B612", Arial, sans-serif;
+    --font-heading: "Lato", Arial, sans-serif;
+    --font-mono: "B612 Mono", "Legible Mono Menlo", "Legible Mono Consolas", "Legible Mono DejaVu", monospace;
+
+    /* Writing-area width. Code blocks fit 80 columns of B612 Mono here;
+       the wider-window steps below fit 100 and 120. */
+    --write-width: 60rem;
+
+    /* One rhythm for every block, one shape for every box. */
+    --space-block: 1.5em;
+    --radius: 0.4rem;
+    --radius-small: 0.25rem;
+
+    /* Typora-recognized theme variables. */
+    --bg-color: var(--bg);
+    --text-color: var(--text);
+    --side-bar-bg-color: var(--panel);
+    --control-text-color: var(--text-muted);
+    --primary-color: var(--accent);
+    --primary-btn-border-color: var(--accent);
+    --primary-btn-text-color: var(--on-accent);
+    --active-file-bg-color: var(--accent-soft);
+    --active-file-text-color: var(--text);
+    --active-file-border-color: var(--accent);
+    --item-hover-bg-color: var(--surface-strong);
+    --item-hover-text-color: var(--text);
+    --window-border: none;
+    --select-text-bg-color: var(--selection);
+    --select-text-font-color: var(--on-accent);
+    --search-select-bg-color: #ffbd38;
+    --search-select-text-color: #111111;
+    --rawblock-edit-panel-bd: var(--surface);
+    --mermaid-theme: neutral;
+    --mermaid-font-family: var(--font-heading);
+}
+
+html {
+    font-size: 16px;
+    background: var(--bg);
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+html,
+body,
+#typora-sidebar,
+#typora-source {
+    background-color: var(--bg);
+}
+
+::selection {
+    color: var(--select-text-font-color);
+    background: var(--select-text-bg-color);
+}
+
+#write {
+    box-sizing: border-box;
+    width: min(100%, var(--write-width));
+    max-width: var(--write-width);
+    margin: 0 auto;
+    padding: 3.75rem 2rem 10rem;
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    caret-color: var(--text);
+}
+
+#write > :first-child {
+    margin-top: 0;
+}
+
+#typora-source .CodeMirror-lines {
+    max-width: var(--write-width);
+}
+
+p {
+    margin: 0 0 1em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text);
+    font-family: var(--font-heading);
+    line-height: 1.22;
+    letter-spacing: 0.005em;
+    page-break-after: avoid;
+}
+
+h1 {
+    margin: 0 0 1.25em;
+    font-size: 2.35em;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+}
+
+h2 {
+    margin: 2.2em 0 0.65em;
+    padding-bottom: 0.24em;
+    border-bottom: 2px solid var(--border-strong);
+    font-size: 1.7em;
+    font-weight: 900;
+    letter-spacing: -0.015em;
+}
+
+h3 {
+    margin: 1.85em 0 0.55em;
+    font-size: 1.35em;
+    font-weight: 900;
+}
+
+h4 {
+    margin: 1.6em 0 0.45em;
+    font-size: 1.12em;
+    font-weight: 700;
+}
+
+h5,
+h6 {
+    margin: 1.4em 0 0.4em;
+    font-size: 1em;
+    font-weight: 700;
+}
+
+h6 {
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+strong,
+b {
+    font-weight: 700;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.15em;
+}
+
+a:hover {
+    color: var(--accent-hover);
+    text-decoration-thickness: 0.14em;
+}
+
+/* Important, so Typora's own outline resets can't hide keyboard focus. The editor keeps its caret. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:not(#write):focus-visible {
+    outline: 3px solid var(--focus) !important;
+    outline-offset: 2px !important;
+}
+
+/* The edge marks highlights without relying on color alone. */
+mark {
+    padding: 0.03em 0.14em;
+    border-radius: var(--radius-small);
+    background: var(--mark);
+    color: #151515;
+    box-shadow: inset 0 0 0 1px var(--mark-edge);
+}
+
+hr {
+    height: 0;
+    margin: calc(var(--space-block) * 2) 0;
+    border: 0;
+    border-top: 2px solid var(--border-strong);
+}
+
+blockquote {
+    margin: var(--space-block) 0;
+    padding: 1em 1.25em;
+    border-left: 0.35rem solid var(--border-strong);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--quote);
+    color: var(--text-muted);
+}
+
+blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+/* Typora draws GitHub alerts as div.md-alert; they share the quote's look. */
+.md-alert {
+    margin: var(--space-block) 0;
+    padding: 1em 1.25em;
+    border-left: 0.35rem solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--quote);
+    color: var(--text);
+}
+
+.md-alert > :last-child {
+    margin-bottom: 0;
+}
+
+/* The label is the text itself in exports and an ::after in the editor. */
+.md-alert-text,
+.md-alert-text-container::after {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.md-alert.md-alert-note {
+    border-left-color: var(--accent);
+}
+
+.md-alert.md-alert-tip {
+    border-left-color: var(--success);
+}
+
+.md-alert.md-alert-important {
+    border-left-color: var(--important);
+}
+
+.md-alert.md-alert-warning {
+    border-left-color: var(--warning);
+}
+
+.md-alert.md-alert-caution {
+    border-left-color: var(--danger);
+}
+
+.md-alert-text-note {
+    color: var(--accent);
+}
+
+.md-alert-text-tip {
+    color: var(--success);
+}
+
+.md-alert-text-important {
+    color: var(--important);
+}
+
+.md-alert-text-warning {
+    color: var(--warning);
+}
+
+.md-alert-text-caution {
+    color: var(--danger);
+}
+
+ul,
+ol {
+    margin: 0.65em 0 1.1em;
+    padding-left: 1.8em;
+}
+
+li {
+    margin: 0.25em 0;
+    padding-left: 0.18em;
+}
+
+li::marker {
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+ul.task-list {
+    padding-left: 1.5em;
+}
+
+li.task-list-item {
+    list-style: none;
+}
+
+/* #write outranks Typora's own "#write input" rule, which otherwise resets the size. */
+#write li.task-list-item > input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    margin: 0 0.55em 0 -1.45em;
+    accent-color: var(--accent);
+    transform: translateY(0.12em);
+}
+
+code,
+tt,
+pre,
+#typora-source {
+    font-family: var(--font-mono);
+}
+
+code,
+tt {
+    padding: 0.1em 0.34em;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.91em;
+}
+
+pre.md-fences,
+pre.md-meta-block {
+    margin: var(--space-block) 0;
+    padding: 1.05em 1.2em;
+    overflow-x: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9em;
+    line-height: 1.55;
+    text-align: left;
+    tab-size: 4;
+    hyphens: none;
+}
+
+pre.md-fences code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+pre.md-fences .CodeMirror,
+pre.md-fences .CodeMirror-scroll,
+pre.md-fences .CodeMirror-gutters,
+.cm-s-inner,
+.cm-s-typora-default {
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-mono);
+}
+
+.CodeMirror-cursor,
+.cm-fat-cursor {
+    border-left-color: var(--text) !important;
+}
+
+.CodeMirror-selected,
+.CodeMirror-selectedtext,
+.cm-s-inner div.CodeMirror-selected,
+.cm-s-typora-default div.CodeMirror-selected {
+    background: var(--selection) !important;
+    color: var(--select-text-font-color) !important;
+}
+
+/* Every token class gets a theme color; Typora's light-theme defaults would show through otherwise. */
+.cm-variable,
+.cm-code {
+    color: var(--text) !important;
+}
+
+.cm-operator,
+.cm-bracket,
+.cm-hr,
+.cm-quote {
+    color: var(--text-muted) !important;
+}
+
+.cm-keyword,
+.cm-tag,
+.cm-attribute,
+.cm-property,
+.cm-def,
+.cm-builtin,
+.cm-qualifier,
+.cm-header {
+    color: var(--code-keyword) !important;
+}
+
+.cm-string,
+.cm-string-2 {
+    color: var(--code-string) !important;
+}
+
+.cm-number,
+.cm-atom,
+.cm-constant {
+    color: var(--code-number) !important;
+}
+
+.cm-type,
+.cm-variable-2,
+.cm-variable-3,
+.cm-defined {
+    color: var(--code-type) !important;
+}
+
+.cm-comment,
+.cm-meta {
+    color: var(--text-faint) !important;
+    font-style: italic;
+}
+
+.cm-link {
+    color: var(--accent) !important;
+}
+
+.cm-positive {
+    color: var(--success) !important;
+}
+
+.cm-negative,
+.cm-error,
+.cm-invalidchar {
+    color: var(--danger) !important;
+    background: transparent !important;
+}
+
+/* A pattern as well as a color, so errors and bracket pairs don't rely on color alone. */
+.cm-error,
+.cm-invalidchar {
+    text-decoration: underline wavy;
+    text-decoration-skip-ink: none;
+}
+
+div.CodeMirror span.CodeMirror-matchingbracket {
+    color: var(--success) !important;
+    text-decoration: underline;
+}
+
+div.CodeMirror span.CodeMirror-nonmatchingbracket {
+    color: var(--danger) !important;
+    text-decoration: underline wavy;
+}
+
+/* Search hits in code look like hits in prose. */
+.cm-search-hit {
+    background: var(--mark) !important;
+    color: #151515 !important;
+    box-shadow: inset 0 -2px 0 var(--mark-edge);
+}
+
+/* Typora wraps each table in a figure. */
+#write figure {
+    margin: var(--space-block) 0;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border: 1px solid var(--border-strong);
+    border-collapse: collapse;
+    background: var(--panel);
+    font-size: 0.95em;
+}
+
+th,
+td {
+    padding: 0.65em 0.8em;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    border-bottom-color: var(--border-strong);
+    background: var(--surface-strong);
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+tbody tr:nth-child(even) td {
+    background: var(--surface);
+}
+
+kbd {
+    padding: 0.12em 0.42em;
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-small);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    margin: var(--space-block) auto;
+}
+
+.md-image > .md-meta,
+.md-meta,
+.md-content {
+    color: var(--text-faint);
+    font-family: var(--font-mono);
+}
+
+.md-math-block,
+.md-inline-math,
+.mathjax-block,
+.mathjax-block .md-math-container {
+    color: var(--text);
+}
+
+.mathjax-block .md-mathblock-panel,
+.md-htmlblock:hover > .md-rawblock-container,
+.md-htmlblock.md-rawblock-on-edit > .md-rawblock-container {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: none;
+}
+
+.md-htmlblock .CodeMirror,
+.md-htmlblock .CodeMirror-scroll,
+.md-htmlblock .CodeMirror-lines,
+.md-htmlblock .CodeMirror-gutters,
+.md-htmlblock .md-rawblock-input,
+.md-htmlblock .md-rawblock-tooltip {
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-mono);
+}
+
+.md-search-hit {
+    border-radius: var(--radius-small);
+    background: var(--mark);
+    color: #151515 !important;
+    box-shadow: inset 0 -2px 0 var(--mark-edge);
+}
+
+.md-search-select {
+    border-radius: var(--radius-small);
+    background: var(--search-select-bg-color);
+    color: var(--search-select-text-color) !important;
+    box-shadow: 0 0 0 2px var(--focus);
+}
+
+sup.md-footnote {
+    color: var(--accent);
+    background: transparent;
+}
+
+/* Footnotes are div.footnotes in the editor and .footnotes-area in exports; Typora fades both. */
+.footnotes,
+.footnotes-area {
+    color: var(--text-muted);
+    font-size: 0.9em;
+    opacity: 1;
+}
+
+.footnote-line {
+    font-size: inherit;
+}
+
+.md-toc {
+    margin: var(--space-block) 0;
+    padding: 1em 1.25em;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: var(--font-heading);
+}
+
+/* Application chrome */
+#typora-sidebar {
+    border-right: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text-muted);
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+}
+
+#typora-sidebar .file-node-content,
+#typora-sidebar .outline-item,
+#typora-sidebar .ty-sidebar-footer {
+    border-radius: var(--radius-small);
+}
+
+#typora-sidebar .file-node-content:hover,
+#typora-sidebar .outline-item:hover,
+#typora-sidebar .ty-sidebar-footer-item:hover {
+    background: var(--item-hover-bg-color);
+    color: var(--item-hover-text-color);
+}
+
+#typora-sidebar .active,
+#typora-sidebar .file-node.active > .file-node-content,
+#typora-sidebar .outline-item.active {
+    background: var(--active-file-bg-color);
+    color: var(--active-file-text-color);
+    box-shadow: inset 3px 0 0 var(--active-file-border-color);
+    font-weight: 700;
+}
+
+.dropdown-menu,
+.context-menu,
+.popover,
+.modal-content,
+.dialog,
+.auto-suggest-container,
+#md-searchpanel,
+.megamenu-content,
+.ty-preferences,
+.ty-preferences-panel {
+    border: 1px solid var(--border) !important;
+    background: var(--panel) !important;
+    color: var(--text) !important;
+    box-shadow: var(--shadow);
+    font-family: var(--font-heading);
+}
+
+.dropdown-menu li > a,
+.context-menu li > a,
+.auto-suggest-container li,
+.typora-quick-open-item {
+    color: var(--text) !important;
+}
+
+.dropdown-menu li > a:hover,
+.context-menu li > a:hover,
+.auto-suggest-container li:hover,
+.auto-suggest-container li.active,
+.typora-quick-open-item:hover,
+.typora-quick-open-item.active {
+    background: var(--surface-strong) !important;
+}
+
+.btn,
+.dialog .btn,
+.modal-content .btn,
+.popover .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--panel);
+    color: var(--text);
+    box-shadow: none;
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+.btn:hover {
+    background: var(--surface-strong);
+}
+
+.btn-primary {
+    border-color: var(--accent) !important;
+    background: var(--accent) !important;
+    color: var(--on-accent) !important;
+}
+
+input,
+select,
+textarea {
+    border: 1px solid var(--border-strong) !important;
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    font-family: var(--font-heading);
+}
+
+.tooltip-inner,
+.ty-tooltip,
+.code-tooltip.md-hover-tip.md-f-tooltip {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    font-family: var(--font-heading);
+}
+
+/* Diagrams inherit the same high-contrast palette, in the editor (.md-diagram-panel-preview)
+   and in HTML exports (.md-diagram-panel). */
+.md-diagram-panel-preview text,
+.md-diagram-panel-preview tspan,
+.md-diagram-panel-preview .label,
+.md-diagram-panel-preview .nodeLabel,
+.md-diagram-panel-preview .edgeLabel,
+.md-diagram-panel text,
+.md-diagram-panel tspan,
+.md-diagram-panel .label,
+.md-diagram-panel .nodeLabel,
+.md-diagram-panel .edgeLabel {
+    fill: var(--text) !important;
+    color: var(--text) !important;
+    font-family: var(--font-heading) !important;
+}
+
+.md-diagram-panel-preview .node rect,
+.md-diagram-panel-preview .node circle,
+.md-diagram-panel-preview .node ellipse,
+.md-diagram-panel-preview .node polygon,
+.md-diagram-panel .node rect,
+.md-diagram-panel .node circle,
+.md-diagram-panel .node ellipse,
+.md-diagram-panel .node polygon {
+    fill: var(--surface) !important;
+    stroke: var(--border-strong) !important;
+}
+
+.md-diagram-panel-preview .edgePath path,
+.md-diagram-panel-preview .flowchart-link,
+.md-diagram-panel-preview line,
+.md-diagram-panel-preview path.path,
+.md-diagram-panel .edgePath path,
+.md-diagram-panel .flowchart-link,
+.md-diagram-panel line,
+.md-diagram-panel path.path {
+    stroke: var(--border-strong) !important;
+}
+
+.md-diagram-panel-preview marker path,
+.md-diagram-panel marker path {
+    fill: var(--border-strong) !important;
+    stroke: var(--border-strong) !important;
+}
+
+/* Mermaid sizes each label for its own font, and Lato runs a pixel or two wider. Keep
+   Mermaid's own wrapping choice instead of breaking mid-word, and let the label show whole. */
+.md-diagram-panel-preview foreignObject,
+.md-diagram-panel foreignObject {
+    overflow: visible;
+}
+
+.md-diagram-panel-preview foreignObject p,
+.md-diagram-panel foreignObject p {
+    margin: 0;
+    white-space: inherit;
+    overflow-wrap: normal;
+}
+
+@supports (text-autospace: normal) {
+    #write {
+        text-autospace: normal;
+    }
+}
+
+@supports (text-spacing-trim: normal) {
+    #write {
+        text-spacing-trim: normal;
+    }
+}
+
+/* Wider windows step up like the GitHub theme: 100, then 120 columns of code. */
+@media (min-width: 1400px) {
+    :root {
+        --write-width: 72.5rem;
+    }
+}
+
+@media (min-width: 1800px) {
+    :root {
+        --write-width: 85rem;
+    }
+}
+
+@media (max-width: 760px) {
+    #write {
+        width: 100%;
+        padding: 2rem 1.4rem 7rem;
+        font-size: 1rem;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+}
+
+/* Respect the system's reduce-motion setting; near-zero durations still fire end events. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+    :root,
+    #write {
+        color-scheme: light;
+        --bg: #ffffff;
+        --panel: #ffffff;
+        --surface: #ffffff;
+        --surface-strong: #f1f1f1;
+        --text: #000000;
+        --text-muted: #333333;
+        --text-faint: #4d4d4d;
+        --border: #8a8a8a;
+        --border-strong: #333333;
+        --quote: #f5f5f5;
+        --accent: #004c92;
+        --accent-hover: #00376a;
+        --on-accent: #ffffff;
+    }
+
+    #write {
+        max-width: none;
+        padding: 0;
+        font-size: 11pt;
+    }
+
+    /* Fits 80 columns of code on A4 with Typora's default 16mm side margins. */
+    pre.md-fences,
+    pre.md-meta-block {
+        font-size: 0.8em;
+    }
+
+    /* Use a white page and suppress frame lines in PDF exports. */
+    html,
+    body,
+    #content,
+    .typora-export,
+    .typora-export-content,
+    #write {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-top: 0 !important;
+        outline: 0 !important;
+    }
+
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    mark {
+        box-shadow: inset 0 0 0 1px var(--mark-edge) !important;
+    }
+
+    /* Keep lines, boxes and rows together across page breaks. */
+    p,
+    li {
+        orphans: 3;
+        widows: 3;
+    }
+
+    blockquote,
+    .md-alert,
+    pre.md-fences,
+    img,
+    tr,
+    .md-toc,
+    .md-math-block {
+        break-inside: avoid;
+    }
+}
+</style>
+<style type='text/css'  id="style-lp">ol, ul {padding-left: 40px}</style>
+
+<title>Θερμοκήπια και Προστασία</title>
+</head>
+<body class='typora-export os-windows typora-export-show-outline typora-export-no-collapse-outline'><div class='typora-export-content'>
+<div class="typora-export-sidebar"><div class="outline-content"><li class="outline-item-wrapper outline-h1"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#θερμοκήπια-και-προστασία">Θερμοκήπια και Προστασία</a></div><ul class="outline-children"><li class="outline-item-wrapper outline-h2"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#το-ηλεκτρομαγνητικό-φάσμα">Το ηλεκτρομαγνητικό Φάσμα</a></div><ul class="outline-children"><li class="outline-item-wrapper outline-h3"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#πώς-να-διαβάσετε-τις-περιοχές-για-το-θερμοκήπιο">Πώς να διαβάσετε τις περιοχές για το θερμοκήπιο</a></div><ul class="outline-children"></ul></li></ul></li><li class="outline-item-wrapper outline-h2"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#εγγύς-υπέρυθρο-nir-----750-έως-1400-nm">Εγγύς Υπέρυθρο (NIR — 750 έως 1.400 nm)</a></div><ul class="outline-children"><li class="outline-item-wrapper outline-h3"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#πώς-συμπεριφέρεται-το-nir-στα-φυτά-και-το-θερμοκήπιο">Πώς συμπεριφέρεται το NIR στα φυτά και το θερμοκήπιο</a></div><ul class="outline-children"></ul></li></ul></li><li class="outline-item-wrapper outline-h2"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#μακρινό--θερμικό-υπέρυθρο-far-ir-----&gt;-3000-nm">Μακρινό / Θερμικό Υπέρυθρο (Far-IR — &gt; 3.000 nm)</a></div><ul class="outline-children"><li class="outline-item-wrapper outline-h3"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#το-φαινόμενο-του-θερμοκηπίου-με-απλά-λόγια">Το «φαινόμενο του θερμοκηπίου» με απλά λόγια</a></div><ul class="outline-children"></ul></li><li class="outline-item-wrapper outline-h3"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#μέθοδοι-συγκράτησης-του-far-ir-θερμομόνωση">Μέθοδοι συγκράτησης του Far-IR (Θερμομόνωση)</a></div><ul class="outline-children"></ul></li></ul></li><li class="outline-item-wrapper outline-h2"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#υπεριώδες-uv-a--uv-b-----280-έως-400-nm">Υπεριώδες (UV-A &amp; UV-B — 280 έως 400 nm)</a></div><ul class="outline-children"><li class="outline-item-wrapper outline-h3"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#εργοστασιακές-μέθοδοι-προστασίας">Εργοστασιακές μέθοδοι προστασίας</a></div><ul class="outline-children"></ul></li><li class="outline-item-wrapper outline-h3"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#πρακτικές-μέθοδοι-που-μπορείτε-να-εφαρμόσετε">Πρακτικές μέθοδοι που μπορείτε να εφαρμόσετε</a></div><ul class="outline-children"></ul></li><li class="outline-item-wrapper outline-h3"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#προσοχή-στα-χημικά-του-θερμοκηπίου">Προσοχή στα χημικά του θερμοκηπίου</a></div><ul class="outline-children"></ul></li></ul></li><li class="outline-item-wrapper outline-h2"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#μακρινό-υπεριώδες-far-uv--uv-c-----100-έως-280-nm">Μακρινό Υπεριώδες (Far-UV / UV-C — 100 έως 280 nm)</a></div><ul class="outline-children"><li class="outline-item-wrapper outline-h3"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#προφύλαξη-από-τεχνητό-far-uv--uv-c">Προφύλαξη από τεχνητό Far-UV / UV-C</a></div><ul class="outline-children"></ul></li></ul></li><li class="outline-item-wrapper outline-h2"><div class="outline-item"><span class="outline-expander"></span><a class="outline-label" href="#συγκεντρωτικός-πίνακας-προστασίας-ανά-περιοχή">Συγκεντρωτικός πίνακας προστασίας ανά περιοχή</a></div><ul class="outline-children"></ul></li></ul></li></div></div><div id='write'  class=''><h1 id='θερμοκήπια-και-προστασία'><span>Θερμοκήπια και Προστασία</span></h1><p><strong><span>Γ. Ζουγανέλης</span></strong></p><p><img src="https://raw.githubusercontent.com/StrongFart/pics-typora/main/2026/12/upgit_20261210_1796919772.jpg" alt="2026-12-10_22-49-15_inPixio" style="zoom:80%;" /></p><h2 id='το-ηλεκτρομαγνητικό-φάσμα'><span>Το ηλεκτρομαγνητικό Φάσμα</span></h2><p>&nbsp;</p><p><img src="https://raw.githubusercontent.com/StrongFart/pics-typora/main/2026/12/upgit_20261210_1796913838.webp" alt="Electromagnetic-Spectrum-02-goog"></p><h3 id='πώς-να-διαβάσετε-τις-περιοχές-για-το-θερμοκήπιο'><span>Πώς να διαβάσετε τις περιοχές για το θερμοκήπιο</span></h3><ul><li><p><strong><span>Μακρινό Υπεριώδες (Far-UV / UV-C) — 100 έως 280 nm:</span></strong><span> Απορροφάται 100% από το όζον της ατμόσφαιρας (δεν φτάνει από τον ήλιο). Εμφανίζεται μόνο από τεχνητές λάμπες απολύμανσης και καταστρέφει το DNA και τα πολυμερή. </span></p></li><li><p><strong><span>Υπεριώδης (UV-A &amp; UV-B) — 280 έως 400 nm:</span></strong><span> Βρίσκεται αριστερά από το ιώδες. Φθείρει τα πλαστικά καλύμματα και καίει τα φυτά σε μεγάλες δόσεις.</span></p></li><li><p><strong><span>Ορατό Φως (PAR) — 400 έως 700 nm:</span></strong><span> Η στενή πολύχρωμη ζώνη (ιώδες έως κόκκινο) που βλέπει το ανθρώπινο μάτι και χρησιμοποιούν τα φυτά για φωτοσύνθεση.</span></p></li><li><p><strong><span>Εγγύς Υπέρυθρο (NIR) — 750 έως 1.400 nm:</span></strong><span> Βρίσκεται αμέσως δεξιά από το κόκκινο. Δεν συμμετέχει στη φωτοσύνθεση, αλλά μεταφέρει τη θερμική ενέργεια του ήλιου μέσα στο θερμοκήπιο.</span></p></li><li><p><strong><span>Μακρινό / Θερμικό Υπέρυθρο (Far-IR) — &gt; 3.000 nm:</span></strong><span> Ακόμη μεγαλύτερα μήκη κύματος, στα οποία εκπέμπει πίσω τη θερμότητα το ζεστό έδαφος κατά τη διάρκεια της νύχτας.</span></p></li></ul><h2 id='εγγύς-υπέρυθρο-nir-----750-έως-1400-nm'><span>Εγγύς Υπέρυθρο (NIR — 750 έως 1.400 nm)</span></h2><p><strong><span>Η περιοχή του Εγγύς Υπέρυθρου (Near Infrared - NIR) εκτείνεται από τα 750 έως τα 1.400 νανόμετρα (nm)</span></strong><span>, ακριβώς μετά το όριο του ορατού κόκκινου φωτός.</span></p><p><em><span>(Σημείωση: Στη γεωπονία, το κομμάτι από τα 700 έως τα 750/800 nm συχνά διαχωρίζεται ως </span><strong><span>Far-Red</span></strong><span>, ενώ η κλασική φυσική ορίζει το NIR από τα 750–780 nm έως τα 1.400 nm.)</span></em></p><h3 id='πώς-συμπεριφέρεται-το-nir-στα-φυτά-και-το-θερμοκήπιο'><span>Πώς συμπεριφέρεται το NIR στα φυτά και το θερμοκήπιο</span></h3><figure class='table-figure'><table><thead><tr><th style='text-align:left;' ><span>Χαρακτηριστικό</span></th><th style='text-align:left;' ><span>Επίδραση του Near Infrared (750 – 1.400 nm)</span></th></tr></thead><tbody><tr><td style='text-align:left;' ><strong><span>Φωτοσύνθεση</span></strong></td><td style='text-align:left;' ><strong><span>Μηδενική.</span></strong><span> Τα φυτά δεν μπορούν να το χρησιμοποιήσουν για παραγωγή ενέργειας.</span></td></tr><tr><td style='text-align:left;' ><strong><span>Φύλλα φυτών</span></strong></td><td style='text-align:left;' ><strong><span>Το αντανακλούν μαζικά.</span></strong><span> Τα υγιή πράσινα φύλλα αντανακλούν σχεδόν όλο το NIR για να μην υπερθερμανθούν και «καούν».</span></td></tr><tr><td style='text-align:left;' ><strong><span>Θερμοκρασία θερμοκηπίου</span></strong></td><td style='text-align:left;' ><strong><span>Κύρια πηγή ζέστης.</span></strong><span> Περίπου η μισή ενέργεια του ήλιου που φτάνει στη Γη είναι NIR. Όταν μπαίνει στο θερμοκήπιο, ζεσταίνει το χώμα, τον αέρα και τις κατασκευές.</span></td></tr><tr><td style='text-align:left;' ><strong><span>Ειδικά καλύμματα (NIR-blocking)</span></strong></td><td style='text-align:left;' ><span>Υπάρχουν ειδικά φιλμ και βαφές σκίασης που </span><strong><span>αφήνουν το ορατό (400–700 nm) να περάσει, αλλά μπλοκάρουν/αντανακλούν το NIR</span></strong><span>, κρατώντας το θερμοκήπιο δροσερό το καλοκαίρι χωρίς να στερούν φως από τα φυτά.</span></td></tr></tbody></table></figure><h2 id='μακρινό--θερμικό-υπέρυθρο-far-ir----->-3000-nm'><span>Μακρινό / Θερμικό Υπέρυθρο (Far-IR — &gt; 3.000 nm)</span></h2><p><span>Το </span><strong><span>Μακρινό Υπέρυθρο (Far-IR)</span></strong><span> είναι η θερμική ακτινοβολία που εκπέμπουν το έδαφος, τα φυτά και οι κατασκευές όταν ζεσταθούν. Στο θερμοκήπιο, ο στόχος είναι η συγκράτησή του στο εσωτερικό ώστε να μη χάνεται η θερμότητα τη νύχτα.</span></p><h3 id='το-φαινόμενο-του-θερμοκηπίου-με-απλά-λόγια'><span>Το «φαινόμενο του θερμοκηπίου» με απλά λόγια</span></h3><ul><li><p><strong><span>Την ημέρα (Μπαίνει NIR):</span></strong><span> Η ηλιακή ακτινοβολία (ορατό + NIR) περνάει μέσα από το κάλυμμα και θερμαίνει το έδαφος και τα φυτά.</span></p></li><li><p><strong><span>Τη νύχτα (Βγαίνει Far-IR / Θερμικό):</span></strong><span> Το ζεστό έδαφος εκπέμπει πίσω τη θερμότητα σε πολύ μεγαλύτερα μήκη κύματος (</span><strong><span>Μακρινό Υπέρυθρο / Thermal IR, &gt; 3.000 nm</span></strong><span>).</span></p></li></ul><h3 id='μέθοδοι-συγκράτησης-του-far-ir-θερμομόνωση'><span>Μέθοδοι συγκράτησης του Far-IR (Θερμομόνωση)</span></h3><ul><li><p><strong><span>Θερμικά φιλμ (IR-blocking films):</span></strong><span> Νάιλον θερμοκηπίου με πρόσθετα πυριτίου (silica) ή οξικού βινυλίου (EVA), τα οποία εμποδίζουν τη διαφυγή του Far-IR και περιορίζουν την πτώση της θερμοκρασίας τη νύχτα. </span></p></li><li><p><strong><span>Γυαλί και κυψελωτό πολυκαρβονικό:</span></strong><span> Είναι από τη φύση τους αδιαφανή στο Far-IR, λειτουργώντας ως αποτελεσματικό θερμικό φράγμα.</span></p></li><li><p><strong><span>Εξηλασμένη πολυστερίνη (XPS / φελιζόλ):</span></strong><span> Χρησιμοποιείται στα τυφλά σημεία (βόρειος τοίχος, περιμετρική βάση) για να μηδενίζει τις θερμικές απώλειες.  </span></p></li></ul><h2 id='υπεριώδες-uv-a--uv-b-----280-έως-400-nm'><span>Υπεριώδες (UV-A &amp; UV-B — 280 έως 400 nm)</span></h2><p><span>Η προφύλαξη από την ηλιακή υπεριώδη (UV) ακτινοβολία στα υλικά του θερμοκηπίου γίνεται κυρίως με δύο τρόπους: με την </span><strong><span>ενσωμάτωση ειδικών χημικών σταθεροποιητών</span></strong><span> μέσα στη μάζα του πλαστικού ή με την </span><strong><span>εφαρμογή εξωτερικής προστατευτικής επίστρωσης</span></strong><span>.</span></p><p><span>Χωρίς αυτή την προστασία, η UV ακτινοβολία σπάει τους χημικούς δεσμούς των πλαστικών, κάνοντάς τα να κιτρινίζουν, να θαμπώνουν και να θρυμματίζονται.</span></p><h3 id='εργοστασιακές-μέθοδοι-προστασίας'><span>Εργοστασιακές μέθοδοι προστασίας</span></h3><ul><li><p><strong><span>Εξωτερική επίστρωση (UV Co-extrusion):</span></strong><span> Εφαρμόζεται κυρίως στα πολυκαρβονικά φύλλα. Πρόκειται για ένα λεπτό εξωτερικό στρώμα (40–50 μικρά) που απορροφά την UV πριν φτάσει στον πυρήνα. Κατά την τοποθέτηση, η πλευρά με τη σήμανση πρέπει να κοιτάει προς τον ήλιο.</span></p></li><li><p><strong><span>Σταθεροποιητές στη μάζα (UV Absorbers &amp; HALS):</span></strong><span> Χρησιμοποιούνται στα νάιλον θερμοκηπίου (πολυαιθυλένιο) και στο κυψελωτό πολυπροπυλένιο. Οι ενώσεις αυτές αναμειγνύονται στην πρώτη ύλη και εξουδετερώνουν τις ελεύθερες ρίζες που δημιουργεί ο ήλιος.</span></p></li><li><p><strong><span>Πρόσθετα διάχυσης φωτός:</span></strong><span> Το λευκό ή γαλακτερό χρώμα αντανακλά και διαχέει μέρος της ακτινοβολίας, αυξάνοντας τη διάρκεια ζωής του υλικού.</span></p></li></ul><h3 id='πρακτικές-μέθοδοι-που-μπορείτε-να-εφαρμόσετε'><span>Πρακτικές μέθοδοι που μπορείτε να εφαρμόσετε</span></h3><figure class='table-figure'><table><thead><tr><th style='text-align:left;' ><span>Μέθοδος</span></th><th style='text-align:left;' ><span>Εφαρμογή</span></th><th style='text-align:left;' ><span>Λειτουργία</span></th></tr></thead><tbody><tr><td style='text-align:left;' ><strong><span>Αγορά πιστοποιημένου UV υλικού</span></strong></td><td style='text-align:left;' ><span>Πολυκαρβονικό, Φιλμ, Κυψελωτό PP </span></td><td style='text-align:left;' ><span>Εργοστασιακή προστασία με εγγύηση 3 έως 10 ετών</span></td></tr><tr><td style='text-align:left;' ><strong><span>Βαφή με ακρυλικό χρώμα</span></strong></td><td style='text-align:left;' ><span>Φελιζόλ (XPS/EPS) και τυφλά σημεία  </span></td><td style='text-align:left;' ><span>Δύο χέρια λευκό χρώμα μπλοκάρουν πλήρως την UV</span></td></tr><tr><td style='text-align:left;' ><strong><span>Σπρέι ή βερνίκι UV</span></strong></td><td style='text-align:left;' ><span>Απλά πλαστικά χωρίς φίλτρο UV</span></td><td style='text-align:left;' ><span>Διάφανη επίστρωση προστασίας που θέλει ετήσια ανανέωση</span></td></tr><tr><td style='text-align:left;' ><strong><span>Δίχτυ σκίασης (UV)</span></strong></td><td style='text-align:left;' ><span>Πάνω από το θερμοκήπιο</span></td><td style='text-align:left;' ><span>Μειώνει την ηλιακή ακτινοβολία κατά 30% έως 50%</span></td></tr></tbody></table></figure><h3 id='προσοχή-στα-χημικά-του-θερμοκηπίου'><span>Προσοχή στα χημικά του θερμοκηπίου</span></h3><p><span>Ακόμη και τα πιστοποιημένα UV πλαστικά φθείρονται πρόωρα αν έρθουν σε επαφή με θείο ή χλώριο (από φυτοφάρμακα ή απολυμαντικά). Τα στοιχεία αυτά αντιδρούν χημικά με τους σταθεροποιητές UV και τους απενεργοποιούν, με αποτέλεσμα το υλικό να σκίζεται μέσα σε λίγους μήνες.</span></p><h2 id='μακρινό-υπεριώδες-far-uv--uv-c-----100-έως-280-nm'><span>Μακρινό Υπεριώδες (Far-UV / UV-C — 100 έως 280 nm)</span></h2><p><span>Το </span><strong><span>Far-UV (100 – 280 nm, ζώνη UV-C)</span></strong><span> δεν φτάνει στη Γη από τον ήλιο, καθώς απορροφάται πλήρως από τη στιβάδα του όζοντος. Σε θερμοκήπια και καλλιέργειες εμφανίζεται αποκλειστικά μέσω </span><strong><span>τεχνητών λαμπτήρων απολύμανσης</span></strong><span> (χώρου, εργαλείων ή νερού άρδευσης).</span></p><h3 id='προφύλαξη-από-τεχνητό-far-uv--uv-c'><span>Προφύλαξη από τεχνητό Far-UV / UV-C</span></h3><ul><li><p><strong><span>Κοινό γυαλί (Soda-lime glass):</span></strong><span> Ένα απλό τζάμι πάχους 3–4 mm μπλοκάρει σχεδόν το 100% της ακτινοβολίας κάτω από τα 300 nm (μόνο το γυαλί χαλαζία την αφήνει να περάσει).</span></p></li><li><p><strong><span>Πολυκαρβονικό και ακρυλικό (PMMA):</span></strong><span> Απορροφούν από τη φύση τους όλο το φάσμα κάτω από τα 380–400 nm, όμως η έντονη έκθεση σε λάμπες UV-C κιτρινίζει γρήγορα τα απλά πλαστικά.</span></p></li><li><p><strong><span>Αδιαφανή υλικά και μέταλλα:</span></strong><span> Το αλουμίνιο αντανακλά το Far-UV, ενώ οποιοδήποτε αδιαφανές υλικό (όπως το XPS) το μηδενίζει.</span></p></li><li><p><strong><span>Ατομική προστασία:</span></strong><span> Γυαλιά πολυκαρβονικού με σήμανση UV400, γάντια και κάλυψη δέρματος κατά τη λειτουργία λαμπτήρων απολύμανσης.</span></p></li></ul><h2 id='συγκεντρωτικός-πίνακας-προστασίας-ανά-περιοχή'><span>Συγκεντρωτικός πίνακας προστασίας ανά περιοχή</span></h2><figure class='table-figure'><table><thead><tr><th style='text-align:left;' ><span>Περιοχή Φάσματος</span></th><th style='text-align:left;' ><span>Πηγή &amp; Κίνδυνος</span></th><th style='text-align:left;' ><span>Τι προστατεύει τα Υλικά &amp; Φυτά</span></th><th style='text-align:left;' ><span>Τι προστατεύει τον Άνθρωπο</span></th></tr></thead><tbody><tr><td style='text-align:left;' ><strong><span>Far-UV / UV-C</span></strong><span> (100 – 280 nm)</span></td><td style='text-align:left;' ><span>Μόνο τεχνητές λάμπες απολύμανσης (ο ήλιος κόβεται από το όζον). Καταστρέφει DNA και πολυμερή.</span></td><td style='text-align:left;' ><span>Κοινό γυαλί, πολυκαρβονικό, αλουμίνιο ή οποιοδήποτε αδιαφανές υλικό</span></td><td style='text-align:left;' ><span>Γυαλιά πολυκαρβονικού (UV400), γάντια, ρούχα</span></td></tr><tr><td style='text-align:left;' ><strong><span>UV-B &amp; UV-A</span></strong><span> (280 – 400 nm)</span></td><td style='text-align:left;' ><span>Ηλιακή ακτινοβολία. Καίει τα φύλλα και θρυμματίζει τα πλαστικά καλύμματα.</span></td><td style='text-align:left;' ><span>Πολυκαρβονικό με επίστρωση UV, φιλμ με σταθεροποιητές HALS, ακρυλική βαφή</span></td><td style='text-align:left;' ><span>Αντηλιακό, γυαλιά UV400, καπέλο, ρούχα</span></td></tr><tr><td style='text-align:left;' ><strong><span>Ορατό Φως / PAR</span></strong><span> (400 – 700 nm)</span></td><td style='text-align:left;' ><span>Ηλιακό φως. Απαραίτητο για φωτοσύνθεση, αλλά η υπερβολή το καλοκαίρι προκαλεί εγκαύματα.</span></td><td style='text-align:left;' ><span>Δίχτυ σκίασης (30%–50%), γαλακτερό φύλλο διάχυσης φωτός</span></td><td style='text-align:left;' ><span>Γυαλιά ηλίου (για έντονη αντηλιά)</span></td></tr><tr><td style='text-align:left;' ><strong><span>Near-IR / NIR</span></strong><span> (750 – 1.400 nm)</span></td><td style='text-align:left;' ><span>Ηλιακή θερμότητα. Υπερθερμαίνει το θερμοκήπιο την ημέρα χωρίς να βοηθά στη φωτοσύνθεση.</span></td><td style='text-align:left;' ><span>Ειδικά φιλμ NIR-blocking, αντανακλαστικές βαφές σκίασης, φελιζόλ (XPS)</span></td><td style='text-align:left;' ><span>Σκίαση, αερισμός χώρου</span></td></tr><tr><td style='text-align:left;' ><strong><span>Far-IR / Θερμικό</span></strong><span> (&gt; 3.000 nm)</span></td><td style='text-align:left;' ><span>Θερμότητα που εκπέμπει το έδαφος τη νύχτα. Προκαλεί απώλεια ζέστης και παγωνιά.</span></td><td style='text-align:left;' ><span>Θερμικά νάιλον (EVA/Silica), κυψελωτό πολυκαρβονικό, γυαλί, φελιζόλ (XPS)</span></td><td style='text-align:left;' ><span>Θερμομονωτικά ρούχα</span></td></tr></tbody></table></figure><p><span>Δεν μπορείς να λέγεσαι αγρότης αν δεν γνωρίζεις στην εποχή μας τα παραπάνω.</span></p></div></div>
+
+<script>(function(){function e(e,n,i){document.addEventListener(e,function(e){if(!e.defaultPrevented)for(var t=e.target;t&&t!=this;t=t.parentNode)if(t.matches(n)){!1===i.call(t,e)&&(e.preventDefault(),e.stopPropagation());break}},!1)}var t=document.body.parentElement,i=[],r=null,o=document.body.classList.contains("typora-export-collapse-outline");function a(){return t.scrollTop}e("click",".outline-expander",function(e){var t=this.closest(".outline-item-wrapper").classList;return t.contains("outline-item-open")?t.remove("outline-item-open"):t.add("outline-item-open"),u(),!1}),e("click",".outline-item",function(e){var t=this.querySelector(".outline-label");location.hash=t.getAttribute("href"),o&&((t=this.closest(".outline-item-wrapper").classList).contains("outline-item-open")||t.add("outline-item-open"),d(),t.add("outline-item-active"))});function s(){var e=a();r=null;for(var t=0;t<i.length&&i[t][1]-e<60;t++)r=i[t]}function n(){c=setTimeout(function(){var n;i=[],n=a(),document.querySelector("#write").querySelectorAll("h1, h2, h3, h4, h5, h6").forEach(e=>{var t=e.getAttribute("id");i.push([t,n+e.getBoundingClientRect().y])}),s(),u()},300)}var l,c,d=function(){document.querySelectorAll(".outline-item-active").forEach(e=>e.classList.remove("outline-item-active")),document.querySelectorAll(".outline-item-single.outline-item-open").forEach(e=>e.classList.remove("outline-item-open"))},u=function(){if(r&&(d(),t=document.querySelector('.outline-label[href="#'+(CSS.escape?CSS.escape(r[0]):r[0])+'"]')))if(o){var e=t.closest(".outline-item-open>ul>.outline-item-wrapper");if(e)e.classList.add("outline-item-active");else{for(var t,n=(t=t.closest(".outline-item-wrapper")).parentElement.closest(".outline-item-wrapper");n;)n=(t=n).parentElement.closest(".outline-item-wrapper");t.classList.add("outline-item-active")}}else t.closest(".outline-item-wrapper").classList.add("outline-item-active")};window.addEventListener("scroll",function(e){l&&clearTimeout(l),l=setTimeout(function(){s(),u()},300)});window.addEventListener("resize",function(e){c&&clearTimeout(c),n()}),n()})();</script></body>
+</html>
