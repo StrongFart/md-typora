@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<!-- Playables SDK -->
+<script>// Playables SDK v1.0.0
+// Game lifecycle bridge: rAF-based game-ready detection + event communication
+(function() {
+  'use strict';
+
+  // Idempotency: skip if already initialized (e.g., server-side injection
+  // followed by client-side inject-javascript via the Bloks webview component).
+ //-----------------------------------------
+ // 8337578898927170141 και το φορτώνει.
+ // Έχεις και τις δύο επιλογές:
+ // loadPostById(this, 'ID') → πιο γρήγορο, σίγουρο
+ // loadPostAuto(this, 'URL') → πιο εύκολο, δεν ψάχνεις ID
+  
+  if (window.playablesSDK) return;
+
+  var HANDLER_NAME = 'playablesGameEventHandler';
+  var ANDROID_BRIDGE_NAME = '_MetaPlayablesBridge';
+  var RAF_FRAME_THRESHOLD = 3;
+
+  var gameReadySent = false;
+  var firstInteractionSent = false;
+  var errorSent = false;
+  var frameCount = 0;
+  var originalRAF = window.requestAnimationFrame;
+
+  // --- Transport Layer ---
+
+  function hasIOSBridge() {
+    return !!(window.webkit &&
+              window.webkit.messageHandlers &&
+              window.webkit.messageHandlers[HANDLER_NAME]);
+  }
+
+  function hasAndroidBridge() {
+    return !!(window[ANDROID_BRIDGE_NAME] &&
+              typeof window[ANDROID_BRIDGE_NAME].postEvent === 'function');
+  }
+
+  function isInIframe() {
+    return !!(window.parent && window.parent !== window);
+  }
+
+  function sendEvent(eventName, payload) {
+    var message = {
+      type: eventName,
+      payload: payload || {},
+      timestamp: Date.now()
+    };
+
+    if (hasIOSBridge()) {
+      try {
+        window.webkit.messageHandlers[HANDLER_NAME].postMessage(message);
+      } catch (e) { /* ignore */ }
+      return;
+    }
+
+    if (hasAndroidBridge()) {
+    try {
+      var p = payload || {};
+      p.__secureToken = window.__fbAndroidBridgeAuthToken || '';
+      window[ANDROID_BRIDGE_NAME].postEvent(
+        eventName,
+        JSON.stringify(p)
+      );
+    } catch (e) { /* ignore */ }
+    return;
+  }
+
+    if (isInIframe()) {
+      try {
+        window.parent.postMessage(message, '*');
+      } catch (e) { /* ignore */ }
+      return;
+    }
+  }
+
+  // --- rAF Game-Ready Detection ---
+
+  function onFrame() {
+    if (gameReadySent) return;
+
+    frameCount++;
+    if (frameCount >= RAF_FRAME_THRESHOLD) {
+      gameReadySent = true;
+      sendEvent('game_ready', {
+        frame_count: frameCount,
+        detected_at: Date.now()
+      });
+      return;
+    }
+
+    originalRAF.call(window, onFrame);
+  }
+
+  if (originalRAF) {
+    window.requestAnimationFrame = function(callback) {
+      if (!gameReadySent) {
+        return originalRAF.call(window, function(timestamp) {
+          frameCount++;
+          if (frameCount >= RAF_FRAME_THRESHOLD && !gameReadySent) {
+            gameReadySent = true;
+            sendEvent('game_ready', {
+              frame_count: frameCount,
+              detected_at: Date.now()
+            });
+          }
+          callback(timestamp);
+        });
+      }
+      return originalRAF.call(window, callback);
+    };
+  }
+
+  // --- First User Interaction Detection ---
+
+  function setupFirstInteractionDetection() {
+    var events = ['touchstart', 'mousedown', 'keydown'];
+
+    function onFirstInteraction() {
+      if (firstInteractionSent) return;
+      firstInteractionSent = true;
+      sendEvent('user_interaction_start', null);
+
+      for (var i = 0; i < events.length; i++) {
+        document.removeEventListener(events[i], onFirstInteraction, true);
+      }
+    }
+
+    for (var i = 0; i < events.length; i++) {
+      document.addEventListener(events[i], onFirstInteraction, true);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupFirstInteractionDetection);
+  } else {
+    setupFirstInteractionDetection();
+  }
+
+  // --- Auto Error Capture ---
+
+  window.addEventListener('error', function(event) {
+    if (errorSent) return;
+    errorSent = true;
+    sendEvent('error', {
+      message: event.message || 'Unknown error',
+      source: event.filename || '',
+      lineno: event.lineno || 0,
+      colno: event.colno || 0,
+      auto_captured: true
+    });
+  });
+
+  window.addEventListener('unhandledrejection', function(event) {
+    if (errorSent) return;
+    errorSent = true;
+    var reason = event.reason;
+    sendEvent('error', {
+      message: (reason instanceof Error) ? reason.message : String(reason),
+      type: 'unhandled_promise_rejection',
+      auto_captured: true
+    });
+  });
+
+  // --- Public API ---
+
+  window.playablesSDK = {
+    complete: function(score) {
+      sendEvent('game_ended', {
+        score: score,
+        completed: true
+      });
+    },
+
+    error: function(message) {
+      if (errorSent) return;
+      errorSent = true;
+      sendEvent('error', {
+        message: message || 'Unknown error',
+        auto_captured: false
+      });
+    },
+
+    sendEvent: function(eventName, payload) {
+      if (!eventName || typeof eventName !== 'string') return;
+      sendEvent(eventName, payload);
+    }
+  };
+
+  // Kick off rAF detection in case no game code calls rAF immediately
+  if (originalRAF) {
+    originalRAF.call(window, onFrame);
+  }
+})();</script>
+<script>window.Intl=window.Intl||{};Intl.t=function(s){return(Intl._locale&&Intl._locale[s])||s;};</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zcode PDFs Library</title>
+<style>
+html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Tahoma, sans-serif; background: #e9ebee; overflow: hidden; }
+.layout-wrapper { display: flex; height: 100vh; width: 100vw; }
+.sidebar { width: 320px; background: #fff; padding: 25px 15px 25px 25px; box-sizing: border-box; box-shadow: 2px 0 10px rgba(0,0,0,0.1); z-index: 10; display: flex; flex-direction: column; }
+.sidebar h2 { color: #1877f2; margin-top: 0; margin-bottom: 5px; font-size: 22px; }
+.search-container { margin-bottom: 15px; }
+.search-input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 20px; font-size: 14px; box-sizing: border-box; background: #f0f2f5; outline: none; transition: border-color 0.2s; }
+.search-input:focus { border-color: #1877f2; background: #fff; }
+.sidebar h4 { color: #1177f2; margin-top: 15px; margin-bottom: 8px; font-size: 14px; border-bottom: 1px solid #f0f2f5; padding-bottom: 3px; }
+.sidebar p { color: #606770; font-weight: 500; font-size: 12px; margin-bottom: 15px; line-height: 1.4; }
+.pdf-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 10px; }
+.pdf-btn { background: #f5f6f7; border: 1px solid #ddd; border-radius: 8px; padding: 12px 15px; font-size: 14px; font-weight: bold; color: #1c1e21; text-align: left; cursor: pointer; transition: all 0.2s ease; white-space: normal; line-height: 1.4; font-family: inherit; }
+.pdf-btn:hover { background: #e4e6eb; border-color: #ccd0d5; }
+.pdf-btn.active { background: #e7f3ff; border-color: #1877f2; color: #1877f2; }
+.pdf-list::-webkit-scrollbar { width: 6px; }
+.pdf-list::-webkit-scrollbar-thumb { background: #bcc0c4; border-radius: 4px; }
+.main-content { flex: 1; height: 100%; position: relative; background: #e9ebee; }
+iframe { width: 100%; height: 100%; border: none; display: none; }
+.placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; padding: 20px; box-sizing: border-box; }
+.placeholder img { max-width: 80%; max-height: 45vh; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); margin-bottom: 25px; object-fit: contain; }
+.placeholder h3 { color: #1c1e21; font-size: 24px; margin: 0 0 10px 0; }
+.placeholder p { color: #606770; margin: 0; }
+#postContent { display: none; height: 100%; overflow-y: auto; padding: 30px; box-sizing: border-box; background: #fff; line-height: 1.6; color: #1c1e21; }
+#postContent img { max-width: 100%; height: auto; }
+.loader { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px; color:#606770; gap:12px; }
+.spinner { width:32px; height:32px; border:3px solid #e4e6eb; border-top-color:#1877f2; border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@media (max-width: 768px) { .layout-wrapper { flex-direction: column; } .sidebar { width: 100%; height: 40vh; } .main-content { height: 60vh; } }
+</style>
+<link rel="me" href="https://www.blogger.com/profile/12571419900362625491" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+<!-- --><style type="text/css">@import url(//www.blogger.com/static/v1/v-css/navbar/3334278262-classic.css);
+div.b-mobile {display:none;}
+</style>
+
+</head>
+<body><script type="text/javascript">
+    function setAttributeOnload(object, attribute, val) {
+      if(window.addEventListener) {
+        window.addEventListener('load',
+          function(){ object[attribute] = val; }, false);
+      } else {
+        window.attachEvent('onload', function(){ object[attribute] = val; });
+      }
+    }
+  </script>
+<div id="navbar-iframe-container"></div>
+<script type="text/javascript" src="https://apis.google.com/js/platform.js"></script>
+<script type="text/javascript">
+      gapi.load("gapi.iframes:gapi.iframes.style.bubble", function() {
+        if (gapi.iframes && gapi.iframes.getContext) {
+          gapi.iframes.getContext().openChild({
+              url: 'https://www.blogger.com/navbar/3624861555181232763?origin\x3dhttps://pdf-gr.blogspot.com',
+              where: document.getElementById("navbar-iframe-container"),
+              id: "navbar-iframe"
+          });
+        }
+      });
+    </script>
+<div class="layout-wrapper">
+  <div class="sidebar">
+    <h2>📚 Zcode Library</h2>
+    <p>Αρχείο εγγράφων Γ. Ζουγανέλη & άλλων.</p>
+    <div class="search-container"><input type="text" id="searchInput" class="search-input" placeholder="Αναζήτηση αρχείου..." onkeyup="filterPDFs()"></div>
+    <div class="pdf-list" id="pdfList">
+      <h4>🟦 Γενικά</h4>
+      <button class="pdf-btn" onclick="loadPDF(this, '17P2IBcs4IpcKDl--D-MHV_44WXUtsopm')">Επίλεκτα παλαιά άρθρα - Γ. Ζουγανέλης (2009-2019)</button>
+
+      <h4>🟦 Γεωπολιτικά</h4>
+      <button class="pdf-btn" onclick="loadPDF(this, '19a2SbU6kPNMabKK7wK1Er3oAqyAWAusP')">Η γεωπολιτική των ΗΠΑ και το Μεγάλο Ισραήλ - Γ. Ζουγανέλης</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '1XYBf8dKoHiSjRVMc5fKEw1M3L8zg3bkl')">Η πόλεμος κατά του Ιράν απέτυχε - Γ. Ζουγανέλης</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '1zagdZhD5rZpmawAWOBvA9MRLd1GF3PNX')">Ελλάδα - Κύπρος - Μυλωνάκης - Ροδόσταυροι και Στοά Ρ2</button>
+
+      <h4>🟦 Εξειδικευμένα</h4>
+      <button class="pdf-btn" onclick="loadPDF(this, '14aR7dS4U_udQzDfrOFLTC1Tg25_fp4f1')">Γ. Ζουγανέλης. Eμβόλια mRNA. Συνέντευξη στη Δ. Μποτίτση</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '1P0s1ELFa5EF9h5lFP2eOliTGcWllfNh_')">Κλιματική Αλλαγή και Ανάπτυξη Νέων Εμβολίων - Ζουγανέλης</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '11u9BNI4C70XJuQFhXXuaamXnXkCsFjAV')">Ορυκτός πλούτος της Ελλάδας - Κατράκης</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '1pZkKFMaCM-IyiXZHkgWQvGCeHsazKnVs')">Η σημασία των καταφυγίων σε ένα πόλεμο - Ζουγανέλης</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '1BAbmEVkIyQ7ZUuDloenyrd7OKtYQrxYd')">Τα πυρομαχικά του Λευκού Φωσφόρου - Ζουγανέλης</button>
+      <h4>🟦 Κοινωνικά</h4>
+      <button class="pdf-btn" onclick="loadPDF(this, '1RX_anfQ4Z6gJSiP-4tzH9R8ZNma1ADuy')">Από την ομαδική ψύχωση στη παραφροσύνη - Γ. Ζουγανέλης</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '1-PNqGkjtY6YDNX43iQ4n_ZBEoZ_r8mnJ')">O παιδοβιαστής φίλος του Μητσοτάκη - Αυγή</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '17a68AO8UrfQPsWScVlyft10gWEalnZ59')">Αγριογούρουνα για όλους - Παρουσίαση</button>
+
+      <h4>🟦 Νομικά</h4>
+      <button class="pdf-btn" onclick="loadPDF(this, '1dLJygBL4loUnLfS6Vq1fSFDaD6hBA4Zv')">Ελληνικό Σύνταγμα - 2019</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '12u7tVBAg8anYpy9XZTpFmwF2og1-MFbB')">Νόμος Περί ευθύνης υπουργών - 2003</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '13XdEnxqC2yRKu3T0P5AmgF1Gff_UECUB')">Νόμος της Θάλασσας (ΑΟΖ), με μετάφραση στα Ελληνικά</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '1-1Vnubp87ecLLgNY9nDd2je057BrTg63')">Συμφωνία των Πρεσπών - 2019</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '1vu7SVwLulo-IfLAfELdgjqp1EKfjmOaV')">Η εκτέλεση του "κατασκόπου" Δημήτρη Μπάτση</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '1PltbOOmXyOoONwvZBos_WHV6e75Sz1_V')">Σύμβαση Cooper - Λήξη 2010</button>
+      <button class="pdf-btn" onclick="loadPDF(this, '124l99ooZwuavW1wmkgYZ-i6yE1HAd-aV')">Νέα Ελληνογαλλική "Συμφωνία" 2026</button>
+
+      <h4>🟦 Οικονομία</h4>
+      <button class="pdf-btn" onclick="loadPDF(this, '1rn7eSxKn6-nCIMzKWWR07-CCIMsnDWOa')">Μνημόνια και Υπερταμείο - Ζουγανέλης</button>
+      <h4>🟦 Περιβάλλον</h4>
+      <button class="pdf-btn" onclick="loadPDF(this, '11Di8pnsZYPKMkKD-Mbk6lrm_9oCxil1O')">Το Φαινόμενο του Θερμοκηπίου - Γ. Ζουγανέλης</button>
+      <h4>🟦 Πολιτική</h4>
+      <button class="pdf-btn" onclick="loadPDF(this, '10UiM5OfNCOE0GvEZtAqtymrHH9teJJPv')">Politically Correct and Woke Agenda - Γ. Ζουγανέλης</button>
+      <h4>📰 Posts</h4>
+      <button class="pdf-btn" onclick="loadPostAuto(this, 'https://pdf-gr.blogspot.com/2026/04/test-2-title.html')">Time Series Prediction</button> 
+      <button class="pdf-btn" onclick="loadPostAuto(this, 'https://pdf-gr.blogspot.com/2026/04/blog-post.html')">Markdown αρχεία σε browser</button> 
+
+
+    </div>
+  </div>
+  <div class="main-content">
+    <div id="placeholder" class="placeholder">
+      <img src="https://s26162.pcdn.co/wp-content/uploads/sites/2/2022/08/Books.jpg" alt="Zcode Archive Cover">
+      <h3>Καλώς ήρθατε στο Ψηφιακό Αρχείο</h3>
+      <p>Κάντε μια επιλογή από το μενού αριστερά ή χρησιμοποιήστε την αναζήτηση.</p>
+    </div>
+    <iframe id="pdfFrame" src="" allow="autoplay"></iframe>
+    <div id="postContent"></div>
+  </div>
+</div>
+
+<script>
+function filterPDFs() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const buttons = document.querySelectorAll('.pdf-btn');
+  const headers = document.querySelectorAll('#pdfList h4');
+  buttons.forEach(btn => { btn.style.display = btn.textContent.toLowerCase().includes(query) ? 'block' : 'none'; });
+  headers.forEach(h => { let n=h.nextElementSibling, v=false; while(n && n.tagName!=='H4'){ if(n.classList.contains('pdf-btn') && n.style.display!=='none'){v=true;break;} n=n.nextElementSibling;} h.style.display=v?'block':'none'; });
+}
+function setActive(b){ document.querySelectorAll('.pdf-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); }
+function loadPDF(b,id){ setActive(b); document.getElementById('placeholder').style.display='none'; document.getElementById('postContent').style.display='none'; const f=document.getElementById('pdfFrame'); f.style.display='block'; f.src=`https://drive.google.com/file/d/${id}/preview?t=${Date.now()}`; }
+
+const postCache = {};
+
+async function loadPostById(button, postId){
+  setActive(button);
+  document.getElementById('placeholder').style.display='none';
+  document.getElementById('pdfFrame').style.display='none';
+  const pc=document.getElementById('postContent'); pc.style.display='block';
+  
+  // αν το έχουμε ήδη, δείξτο αμέσως
+  if(postCache[postId]){ pc.innerHTML=postCache[postId]; return; }
+  
+  pc.innerHTML='<div class="loader"><div class="spinner"></div><div>Φόρτωση...</div></div>';
+  
+  try{
+    const url=`https://pdf-gr.blogspot.com/feeds/posts/default/${postId}?alt=json`;
+    const r=await fetch(url,{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status);
+    const j=await r.json(); const e=j.entry; const html=`<div style="max-width:800px;margin:0 auto;"><h2 style="color:#1877f2;margin-top:0;">${e.title.$t}</h2><div style="margin-top:20px;">${e.content.$t}</div></div>`;
+    postCache[postId]=html; sessionStorage.setItem('post_'+postId, html);
+    pc.innerHTML=html;
+  }catch(err){ pc.innerHTML=`<div style="text-align:center;padding:50px;color:#e41e3f;">Σφάλμα: ${err.message}</div>`; }
+}
+
+// ΝΕΟ: βρίσκει μόνο του το ID από το URL
+async function loadPostAuto(button, postUrl){
+  setActive(button);
+  document.getElementById('placeholder').style.display='none';
+  document.getElementById('pdfFrame').style.display='none';
+  const pc=document.getElementById('postContent'); pc.style.display='block';
+  pc.innerHTML='<div class="loader"><div class="spinner"></div><div>Εύρεση post...</div></div>';
+  try{
+    const path=new URL(postUrl).pathname;
+    const feed=`https://pdf-gr.blogspot.com/feeds/posts/default?alt=json&path=${path}`;
+    const r=await fetch(feed,{cache:'no-store'}); if(!r.ok) throw new Error('Δεν βρέθηκε');
+    const j=await r.json(); const entry=j.feed.entry[0]; const id=entry.id.$t.split('post-')[1];
+    // τώρα φόρτωσε με το ID (θα μπει και στο cache)
+    loadPostById(button, id);
+  }catch(e){ pc.innerHTML=`<div style="text-align:center;padding:50px;color:#e41e3f;">Δεν μπόρεσα να βρω το ID από το URL</div>`; }
+}
+
+// φόρτωσε cache από προηγούμενη επίσκεψη
+Object.keys(sessionStorage).forEach(k=>{ if(k.startsWith('post_')) postCache[k.replace('post_','')]=sessionStorage.getItem(k); });
+</script>
+</body>
+</html>
