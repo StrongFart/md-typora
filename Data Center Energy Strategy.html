@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Center Energy Strategy — Προσομοιωτής</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --grid: #dc2626;
+      --ppa: #2563eb;
+      --btm: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      padding: 24px;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .title-group h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .subtitle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+    .subtitle {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .badge {
+      display: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+    .badge.visible { display: inline-block; }
+
+    .kpis {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .kpi {
+      text-align: right;
+    }
+    .kpi-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .kpi-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .kpi-value.green { color: var(--btm); }
+    .kpi-value.blue { color: var(--ppa); }
+
+    /* SVG Flow Diagram */
+    .diagram-wrap {
+      margin: 18px 0 8px;
+      display: flex;
+      justify-content: center;
+    }
+    svg#flowSvg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      overflow: visible;
+    }
+    .node-label {
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--text);
+      text-anchor: middle;
+    }
+    .node-pill {
+      fill: #ffffff;
+      stroke: #cbd5e1;
+      stroke-width: 1.2;
+      rx: 6;
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -28; }
+    }
+    .flow-line {
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 2 12;
+      animation: flowDash 1.2s linear infinite;
+    }
+
+    /* Bar Chart */
+    .chart-section {
+      margin: 16px 0 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .chart-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .chart-box {
+      position: relative;
+      height: 150px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 24px 20px 0 44px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .y-axis {
+      position: absolute;
+      left: 0;
+      top: 24px;
+      bottom: 0;
+      width: 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: right;
+      padding-right: 6px;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 96px;
+      position: relative;
+    }
+    .bar-val {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar {
+      width: 100%;
+      border-radius: 6px 6px 0 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      transition: height 0.2s ease;
+    }
+    .bar-etmear {
+      background: rgba(0, 0, 0, 0.22);
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px dashed rgba(255,255,255,0.6);
+    }
+    .bar-btm { background: var(--btm); }
+    .bar-ppa { background: var(--ppa); }
+    .bar-grid { background: var(--grid); }
+    .bar-name {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Controls */
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    @media (max-width: 600px) {
+      .controls { grid-template-columns: 1fr; }
+      .kpi { text-align: left; }
+    }
+    .control-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .control-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      min-width: 122px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+    input[type="range"].grid-range { accent-color: var(--grid); }
+    input[type="range"].ppa-range { accent-color: var(--ppa); }
+    input[type="range"].btm-range { accent-color: var(--btm); }
+    input[type="number"] {
+      width: 64px;
+      padding: 4px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Insight Box */
+    .insight {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--ppa);
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 0.86rem;
+    }
+    .insight.btm {
+      border-left-color: var(--btm);
+      background: #f0fdf4;
+      color: #14532d;
+    }
+    .insight.grid {
+      border-left-color: var(--grid);
+      background: #fef2f2;
+      color: #7f1d1d;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title-group">
+        <h1>Data Center Energy Strategy</h1>
+        <div class="subtitle-row">
+          <span id="statusSubtitle" class="subtitle">Ισορροπημένο ενεργειακό μείγμα.</span>
+          <span id="re100Badge" class="badge">RE100 Compliance!</span>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-label">ΚΌΣΤΟΣ/KWH</div>
+          <div id="kpiCost" class="kpi-value">0.126 €</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">RE100</div>
+          <div id="kpiRe100" class="kpi-value blue">67.0%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">ΕΤΉΣΙΟ ΌΦΕΛΟΣ</div>
+          <div id="kpiSavings" class="kpi-value green">€31k</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive SVG Flow Diagram -->
+    <div class="diagram-wrap">
+      <svg id="flowSvg" viewBox="0 0 500 250" aria-label="Διάγραμμα ροής ενέργειας Data Center">
+        <path id="flowGrid" class="flow-line" d="M 108 125 L 222 125" stroke="#dc2626" stroke-width="5" />
+        <path id="flowPpa" class="flow-line" d="M 275 48 L 256 98" stroke="#2563eb" stroke-width="4" />
+        <path id="flowBtm" class="flow-line" d="M 275 198 L 256 150" stroke="#16a34a" stroke-width="3" />
+
+        <!-- Grid Node (Left) -->
+        <g transform="translate(82, 120)">
+          <path d="M -4 -18 L -14 2 L -2 2 L -6 18 L 12 -4 L 0 -4 Z" fill="#dc2626" />
+          <rect class="node-pill" x="-44" y="24" width="88" height="22" />
+          <text id="svgGridLabel" class="node-label" x="0" y="39">ΔΊΚΤΥΟ: 60%</text>
+        </g>
+
+        <!-- PPA Node (Top) -->
+        <g transform="translate(275, 28)">
+          <rect x="-13" y="-16" width="26" height="30" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+          <line x1="-7" y1="-8" x2="7" y2="-8" stroke="#2563eb" stroke-width="2" />
+          <line x1="-7" y1="-2" x2="7" y2="-2" stroke="#2563eb" stroke-width="2" />
+          <line x1="-7" y1="4" x2="3" y2="4" stroke="#2563eb" stroke-width="2" />
+          <rect class="node-pill" x="-38" y="18" width="76" height="22" />
+          <text id="svgPpaLabel" class="node-label" x="0" y="33">PPA: 30%</text>
+        </g>
+
+        <!-- Data Center Node (Center) -->
+        <g transform="translate(245, 125)">
+          <rect x="-22" y="-22" width="44" height="44" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="2" />
+          <rect x="-14" y="-13" width="28" height="7" rx="1.5" fill="#64748b" />
+          <rect x="-14" y="-3" width="28" height="7" rx="1.5" fill="#64748b" />
+          <rect x="-14" y="7" width="28" height="7" rx="1.5" fill="#64748b" />
+          <circle cx="9" cy="-9.5" r="1.5" fill="#22c55e" />
+          <circle cx="9" cy="0.5" r="1.5" fill="#22c55e" />
+          <circle cx="9" cy="10.5" r="1.5" fill="#38bdf8" />
+          <text class="node-label" x="0" y="35" style="font-size: 10px; fill: #334155;">DATA CENTER</text>
+        </g>
+
+        <!-- BTM Node (Bottom) -->
+        <g transform="translate(275, 205)">
+          <polygon points="-16,6 16,6 11,-12 -11,-12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+          <line x1="0" y1="-12" x2="0" y2="6" stroke="#16a34a" stroke-width="1.5" />
+          <line x1="-13" y1="-3" x2="13" y2="-3" stroke="#16a34a" stroke-width="1.5" />
+          <line x1="0" y1="6" x2="0" y2="14" stroke="#16a34a" stroke-width="2" />
+          <rect class="node-pill" x="-44" y="16" width="88" height="22" />
+          <text id="svgBtmLabel" class="node-label" x="0" y="31">BTM ΑΠΕ: 10%</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Cost Comparison Bar Chart -->
+    <div class="chart-section">
+      <div class="chart-title">↑ € / kWh</div>
+      <div class="chart-box">
+        <div class="y-axis">
+          <span>0.25</span>
+          <span>0.12</span>
+          <span>0.0</span>
+        </div>
+
+        <div class="bar-col">
+          <div id="valBtm" class="bar-val">0.045</div>
+          <div id="barBtm" class="bar bar-btm" style="height: 22px;"></div>
+          <div class="bar-name">BTM</div>
+        </div>
+
+        <div class="bar-col">
+          <div id="valPpa" class="bar-val">0.092</div>
+          <div id="barPpa" class="bar bar-ppa" style="height: 46px;">
+            <div id="etmearPpa" class="bar-etmear" style="height: 9px;" title="ΕΤΜΕΑΡ 0.017 €/kWh"></div>
+          </div>
+          <div class="bar-name">PPA</div>
+        </div>
+
+        <div class="bar-col">
+          <div id="valGrid" class="bar-val">0.157</div>
+          <div id="barGrid" class="bar bar-grid" style="height: 78px;">
+            <div id="etmearGrid" class="bar-etmear" style="height: 16px;">ΕΤΜΕΑΡ</div>
+          </div>
+          <div class="bar-name">Δίκτυο</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="control-item">
+        <label class="control-label" for="gridRange">Δίκτυο (%)</label>
+        <input id="gridRange" class="grid-range" type="range" min="0" max="100" value="60" />
+        <input id="gridNum" type="number" min="0" max="100" value="60" />
+      </div>
+
+      <div class="control-item">
+        <label class="control-label" for="ppaRange">PPA (%)</label>
+        <input id="ppaRange" class="ppa-range" type="range" min="0" max="100" value="30" />
+        <input id="ppaNum" type="number" min="0" max="100" value="30" />
+      </div>
+
+      <div class="control-item">
+        <label class="control-label" for="btmRange">BTM ΑΠΕ (%)</label>
+        <input id="btmRange" class="btm-range" type="range" min="0" max="100" value="10" />
+        <input id="btmNum" type="number" min="0" max="100" value="10" />
+      </div>
+
+      <div class="control-item">
+        <label class="control-label" for="wholesaleRange">Τιμή Χονδρικής (€)</label>
+        <input id="wholesaleRange" type="range" min="0.05" max="0.25" step="0.01" value="0.12" />
+        <input id="wholesaleNum" type="number" min="0.05" max="0.25" step="0.01" value="0.12" />
+      </div>
+
+      <div class="control-item" style="grid-column: 1 / -1;">
+        <label class="control-label" for="gwhRange">Ετήσια Κατανάλωση (GWh)</label>
+        <input id="gwhRange" type="range" min="1" max="500" step="1" value="1" />
+        <input id="gwhNum" type="number" min="1" max="500" step="1" value="1" />
+        <span id="mwHint" style="font-size: 0.78rem; color: var(--muted); white-space: nowrap;">≈ 0.11 MW</span>
+      </div>
+    </div>
+
+    <!-- Dynamic Strategy Insight -->
+    <div id="insightBox" class="insight"></div>
+  </div>
+
+  <script>
+    const ETMEAP = 0.017;       // €/kWh (Δίκτυο & PPA)
+    const NETWORK_FEE = 0.020;  // €/kWh (Δίκτυο)
+    const PPA_BASE = 0.075;     // €/kWh
+    const PPA_TOTAL = PPA_BASE + ETMEAP; // 0.092 €/kWh
+    const BTM_COST = 0.045;     // €/kWh (χωρίς ΕΤΜΕΑΡ)
+    const GRID_GREEN_SHARE = 0.45; // 45% πράσινο μείγμα δικτύου
+
+    const state = {
+      grid: 60,
+      ppa: 30,
+      btm: 10,
+      wholesale: 0.12,
+      annualGwh: 1
+    };
+
+    const el = {
+      gridRange: document.getElementById("gridRange"),
+      gridNum: document.getElementById("gridNum"),
+      ppaRange: document.getElementById("ppaRange"),
+      ppaNum: document.getElementById("ppaNum"),
+      btmRange: document.getElementById("btmRange"),
+      btmNum: document.getElementById("btmNum"),
+      wholesaleRange: document.getElementById("wholesaleRange"),
+      wholesaleNum: document.getElementById("wholesaleNum"),
+      gwhRange: document.getElementById("gwhRange"),
+      gwhNum: document.getElementById("gwhNum"),
+      mwHint: document.getElementById("mwHint"),
+
+      kpiCost: document.getElementById("kpiCost"),
+      kpiRe100: document.getElementById("kpiRe100"),
+      kpiSavings: document.getElementById("kpiSavings"),
+      statusSubtitle: document.getElementById("statusSubtitle"),
+      re100Badge: document.getElementById("re100Badge"),
+
+      svgGridLabel: document.getElementById("svgGridLabel"),
+      svgPpaLabel: document.getElementById("svgPpaLabel"),
+      svgBtmLabel: document.getElementById("svgBtmLabel"),
+      flowGrid: document.getElementById("flowGrid"),
+      flowPpa: document.getElementById("flowPpa"),
+      flowBtm: document.getElementById("flowBtm"),
+
+      valBtm: document.getElementById("valBtm"),
+      valPpa: document.getElementById("valPpa"),
+      valGrid: document.getElementById("valGrid"),
+      barBtm: document.getElementById("barBtm"),
+      barPpa: document.getElementById("barPpa"),
+      barGrid: document.getElementById("barGrid"),
+      etmearPpa: document.getElementById("etmearPpa"),
+      etmearGrid: document.getElementById("etmearGrid"),
+
+      insightBox: document.getElementById("insightBox")
+    };
+
+    function normalizeShares(source, rawVal) {
+      const val = Math.max(0, Math.min(100, Math.round(Number(rawVal) || 0)));
+      const remaining = 100 - val;
+
+      if (source === "grid") {
+        const other = state.ppa + state.btm;
+        state.grid = val;
+        if (other === 0) {
+          state.ppa = Math.floor(remaining / 2);
+          state.btm = remaining - state.ppa;
+        } else {
+          state.ppa = Math.round((state.ppa / other) * remaining);
+          state.btm = remaining - state.ppa;
+        }
+      } else if (source === "ppa") {
+        const other = state.grid + state.btm;
+        state.ppa = val;
+        if (other === 0) {
+          state.grid = Math.floor(remaining / 2);
+          state.btm = remaining - state.grid;
+        } else {
+          state.grid = Math.round((state.grid / other) * remaining);
+          state.btm = remaining - state.grid;
+        }
+      } else if (source === "btm") {
+        const other = state.grid + state.ppa;
+        state.btm = val;
+        if (other === 0) {
+          state.grid = Math.floor(remaining / 2);
+          state.ppa = remaining - state.grid;
+        } else {
+          state.grid = Math.round((state.grid / other) * remaining);
+          state.ppa = remaining - state.grid;
+        }
+      }
+    }
+
+    function updateUI() {
+      const gridTotal = state.wholesale + NETWORK_FEE + ETMEAP;
+      const avgCost =
+        (state.grid / 100) * gridTotal +
+        (state.ppa / 100) * PPA_TOTAL +
+        (state.btm / 100) * BTM_COST;
+
+      const re100 = state.grid * GRID_GREEN_SHARE + state.ppa + state.btm;
+      const annualKwh = state.annualGwh * 1_000_000;
+      const annualSavings = (gridTotal - avgCost) * annualKwh;
+
+      // Sync inputs
+      el.gridRange.value = state.grid;
+      el.gridNum.value = state.grid;
+      el.ppaRange.value = state.ppa;
+      el.ppaNum.value = state.ppa;
+      el.btmRange.value = state.btm;
+      el.btmNum.value = state.btm;
+      el.wholesaleRange.value = state.wholesale.toFixed(2);
+      el.wholesaleNum.value = state.wholesale.toFixed(2);
+      el.gwhRange.value = state.annualGwh;
+      el.gwhNum.value = state.annualGwh;
+      el.mwHint.textContent = `≈ ${(state.annualGwh * 1000 / 8760).toFixed(2)} MW`;
+
+      // KPIs
+      el.kpiCost.textContent = `${avgCost.toFixed(3)} €`;
+      el.kpiRe100.textContent = `${re100.toFixed(1)}%`;
+      el.kpiRe100.className = `kpi-value ${re100 >= 99 ? "green" : "blue"}`;
+      el.re100Badge.classList.toggle("visible", re100 >= 99);
+
+      if (Math.abs(annualSavings) >= 1_000_000) {
+        const savingsM = (annualSavings / 1_000_000).toFixed(2);
+        el.kpiSavings.textContent = annualSavings >= 0 ? `€${savingsM}M` : `-€${Math.abs(Number(savingsM)).toFixed(2)}M`;
+      } else {
+        const savingsK = Math.round(annualSavings / 1000);
+        el.kpiSavings.textContent = savingsK >= 0 ? `€${savingsK}k` : `-€${Math.abs(savingsK)}k`;
+      }
+
+      // SVG labels & flow strokes
+      el.svgGridLabel.textContent = `ΔΊΚΤΥΟ: ${state.grid}%`;
+      el.svgPpaLabel.textContent = `PPA: ${state.ppa}%`;
+      el.svgBtmLabel.textContent = `BTM ΑΠΕ: ${state.btm}%`;
+
+      el.flowGrid.style.opacity = state.grid === 0 ? 0.12 : 1;
+      el.flowGrid.setAttribute("stroke-width", Math.max(1.5, (state.grid / 100) * 7));
+      el.flowPpa.style.opacity = state.ppa === 0 ? 0.12 : 1;
+      el.flowPpa.setAttribute("stroke-width", Math.max(1.5, (state.ppa / 100) * 7));
+      el.flowBtm.style.opacity = state.btm === 0 ? 0.12 : 1;
+      el.flowBtm.setAttribute("stroke-width", Math.max(1.5, (state.btm / 100) * 7));
+
+      // Bar Chart
+      const maxScale = 0.29;
+      const pxPerEur = 120 / maxScale;
+
+      el.valBtm.textContent = BTM_COST.toFixed(3);
+      el.valPpa.textContent = PPA_TOTAL.toFixed(3);
+      el.valGrid.textContent = gridTotal.toFixed(3);
+
+      el.barBtm.style.height = `${Math.round(BTM_COST * pxPerEur)}px`;
+      el.barPpa.style.height = `${Math.round(PPA_TOTAL * pxPerEur)}px`;
+      el.barGrid.style.height = `${Math.round(gridTotal * pxPerEur)}px`;
+
+      const etmearPx = Math.max(8, Math.round(ETMEAP * pxPerEur));
+      el.etmearPpa.style.height = `${etmearPx}px`;
+      el.etmearGrid.style.height = `${Math.max(14, etmearPx)}px`;
+
+      // Subtitle & Insight
+      if (state.btm >= 50) {
+        el.statusSubtitle.textContent = "Στρατηγική Αυτονομίας (Behind-the-Meter).";
+        el.insightBox.className = "insight btm";
+        el.insightBox.innerHTML =
+          "<strong>Στρατηγική Αυτονομίας:</strong> Η υψηλή χρήση «Behind-the-meter» μειώνει δραστικά τα κόστη μεταφοράς δικτύου και αποφεύγει το ΕΤΜΕΑΡ, αυξάνοντας την ανταγωνιστικότητα.";
+      } else if (state.ppa >= 50) {
+        el.statusSubtitle.textContent = "Στρατηγική Corporate PPA.";
+        el.insightBox.className = "insight";
+        el.insightBox.innerHTML =
+          "<strong>Στρατηγική PPA:</strong> Εξασφαλίζετε σταθερές τιμές και πράσινο προφίλ, ωστόσο η ενέργεια διέρχεται από το δίκτυο, οπότε το Data Center συνεχίζει να πληρώνει κανονικά το ΕΤΜΕΑΡ.";
+      } else if (state.grid >= 65) {
+        el.statusSubtitle.textContent = "Υψηλή εξάρτηση από το εθνικό δίκτυο.";
+        el.insightBox.className = "insight grid";
+        el.insightBox.innerHTML =
+          "<strong>Εξάρτηση από το Δίκτυο:</strong> Το Data Center είναι ευάλωτο στις διακυμάνσεις της χονδρικής αγοράς και επιβαρύνεται με το μέγιστο των τελών (συμπεριλαμβανομένου του ΕΤΜΕΑΡ).";
+      } else {
+        el.statusSubtitle.textContent = "Ισορροπημένο ενεργειακό μείγμα.";
+        el.insightBox.className = "insight";
+        el.insightBox.innerHTML =
+          "<strong>Ισορροπημένο Μείγμα:</strong> Ο συνδυασμός Δικτύου, Corporate PPA και ιδιοπαραγωγής BTM περιορίζει το ρίσκο χονδρικής, ενώ η αύξηση του BTM μειώνει περαιτέρω το κόστος λόγω απαλλαγής από το ΕΤΜΕΑΡ.";
+      }
+    }
+
+    ["grid", "ppa", "btm"].forEach((key) => {
+      el[`${key}Range`].addEventListener("input", (e) => {
+        normalizeShares(key, e.target.value);
+        updateUI();
+      });
+      el[`${key}Num`].addEventListener("input", (e) => {
+        normalizeShares(key, e.target.value);
+        updateUI();
+      });
+    });
+
+    function onWholesaleChange(val) {
+      const parsed = parseFloat(val);
+      if (!Number.isNaN(parsed)) {
+        state.wholesale = Math.max(0.05, Math.min(0.25, parsed));
+        updateUI();
+      }
+    }
+
+    el.wholesaleRange.addEventListener("input", (e) => onWholesaleChange(e.target.value));
+    el.wholesaleNum.addEventListener("input", (e) => onWholesaleChange(e.target.value));
+
+    function onGwhChange(val) {
+      const parsed = parseInt(val, 10);
+      if (!Number.isNaN(parsed)) {
+        state.annualGwh = Math.max(1, Math.min(500, parsed));
+        updateUI();
+      }
+    }
+
+    el.gwhRange.addEventListener("input", (e) => onGwhChange(e.target.value));
+    el.gwhNum.addEventListener("input", (e) => onGwhChange(e.target.value));
+
+    updateUI();
+  </script>
+</body>
+</html>
